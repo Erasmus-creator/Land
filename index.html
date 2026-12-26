@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhoomi Intelligence</title>
+<meta name="claude:search" content="A land research and due diligence tool for Hyderabad's growth corridors. An interactive map with search, boundary drawing and area measurement sits beside infrastructure status, sourced auction prices, return and capital rotation calculators, a 20-point legal checklist, a property law guide and government portal links. Also known as a real estate GIS or land investment research platform.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <h1><a href="#map">Bhoomi Intelligence</a></h1>
+  <form id="find" role="search" autocomplete="off">
+    <label class="vh" for="q">Search places, coordinates or paste a Google Maps link</label>
+    <input id="q" type="search" placeholder="Village, PIN, coordinates or Google Maps link">
+    <div id="hits" role="listbox" aria-label="Search results" hidden></div>
+  </form>
+</header>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="main">
+  <section id="v-map" class="mapview" aria-label="Map">
+    <div id="mapbox">
+      <div id="canvas"></div>
+      <div id="tools" role="toolbar" aria-label="Map tools">
+        <button data-act="tool" data-v="pin">Drop pin</button><button data-act="tool" data-v="area">Draw boundary</button><button data-act="tool" data-v="line">Measure</button>
+      </div>
+      <div id="draw" hidden><output id="drawout" aria-live="polite"></output><span><button data-act="undo">Undo point</button><button data-act="finish" class="pri">Finish</button><button data-act="cancel">Cancel</button></span></div>
+      <details id="layers"><summary>Layers and legend</summary><div id="layerlist"></div></details>
+    </div>
+    <aside id="panel" aria-label="Selected land"><p class="muted">Loading map data…</p></aside>
+  </section>
+  <section id="view" class="page" hidden></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
