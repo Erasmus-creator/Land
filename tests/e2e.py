@@ -1,0 +1,79 @@
+"""Browser test. Needs: pip install playwright, and the app on http://localhost:8123"""
+import json,os,re,sys
+from playwright.sync_api import sync_playwright
+U='http://localhost:8123/'; shots=sys.argv[1] if len(sys.argv)>1 else None; errs=[]; n=0
+def ok(c,m):
+    global n; n+=1
+    if not c: errs.append(m); print('FAIL',m)
+with sync_playwright() as p:
+    exe=os.environ.get('CHROME'); b=p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
+    c=b.new_context(viewport={'width':1360,'height':860},accept_downloads=True); pg=c.new_page()
+    pg.on('pageerror',lambda e:errs.append('page error '+str(e)))
+    nav=lambda t:(pg.click('#nav >> text='+t),pg.wait_for_timeout(120))
+    snap=lambda k: shots and pg.screenshot(path=f'{shots}/{k}.png')
+    pg.goto(U); pg.wait_for_selector('.rank li'); ok(pg.locator('.rank li').count()==20,'20 ranked locations'); snap('map')
+    pg.wait_for_timeout(700)
+    # search: locality, PIN, coordinates, Google link, short link
+    def find(q): pg.fill('#q',q); pg.wait_for_timeout(80); return pg.locator('#hits').inner_text()
+    ok('Mokila' in find('mokila'),'search name'); pg.keyboard.press('ArrowDown'); pg.keyboard.press('Enter'); ok('Mokila' in pg.inner_text('#panel h2'),'enter selects'); snap('panel')
+    ok('501203' in find('501203'),'search PIN'); ok('coordinates' in find('https://maps.app.goo.gl/x'),'short link message'); ok('No match' in find('zzzzqq'),'no match')
+    find('https://www.google.com/maps/@17.10,78.30,14z'); pg.keyboard.press('Enter'); ok('17.10000, 78.30000' in pg.inner_text('#panel'),'google link'); ok('Ranga Reddy' in pg.inner_text('#panel'),'district found')
+    find('Vikarabad'); pg.keyboard.press('Enter')
+    find('Coimbatore'); pg.keyboard.press('Enter'); ok('only for the Hyderabad' in pg.inner_text('#panel'),'outside coverage')
+    find('17.4367, 78.1745'); pg.keyboard.press('Enter')
+    # map click, pin, measure, polygon
+    bx=pg.locator('#canvas').bounding_box(); at=lambda x,y:(pg.mouse.click(bx['x']+x,bx['y']+y),pg.wait_for_timeout(60))
+    at(300,500); ok('Selected point' in pg.inner_text('#panel h2'),'map click')
+    pg.click('#tools >> text=Drop pin'); at(320,480); ok('New pin' in pg.inner_text('#panel h2'),'pin')
+    pg.click('#tools >> text=Measure'); at(300,300); at(400,300); ok('km' in pg.inner_text('#drawout') or ' m' in pg.inner_text('#drawout'),'measure'); pg.click('#draw >> text=Cancel')
+    pg.click('#tools >> text=Draw boundary'); at(300,300); at(420,300); at(300,400); at(420,400); ok('cross' in pg.inner_text('#drawout'),'crossing warned'); pg.click('#draw >> text=Undo point'); pg.click('#draw >> text=Undo point'); at(420,400); at(300,400); ok('acres' in pg.inner_text('#drawout'),'area shown'); snap('draw')
+    pg.click('#draw >> text=Finish'); ok('acres' in pg.inner_text('#panel'),'area in panel'); pg.click('#panel >> text=Save to My land'); ok('(1)' in pg.inner_text('#nav'),'nav count')
+    # layers
+    pg.click('#layers summary'); k=pg.locator('#layerlist input[type=checkbox]').count(); ok(k==11,f'layers {k}')
+    for i in range(k): 
+        pg.click(f'#ly{i}'); pg.click(f'#ly{i}')
+    pg.check('#ly6'); snap('layers'); pg.uncheck('#ly6'); pg.click('#layers summary')
+    # my land
+    pg.click('#panel >> text=Open due diligence'); pg.wait_for_selector('#f-name'); 
+    pg.fill('#f-name','Test <b>plot</b>'); pg.keyboard.press('Tab'); ok('Test <b>plot</b>' in pg.locator('#f-name').input_value(),'name escaped')
+    pg.fill('#f-survey','123/A'); pg.keyboard.press('Tab'); pg.fill('#f-price','25000000'); pg.keyboard.press('Tab')
+    e=pg.input_value('#f-extent'); pg.fill('#f-extent','1'); pg.keyboard.press('Tab'); ok('Extent mismatch' in pg.inner_text('#view'),'mismatch flagged'); pg.fill('#f-extent',e); pg.keyboard.press('Tab')
+    pg.select_option('#c-deed','verified'); ok('1 of 20' in pg.inner_text('#view .big'),'progress'); pg.select_option('#c-court','litigation'); ok('Vetoed' in pg.inner_text('#view .verdict'),'veto'); pg.fill('#n-deed','Doc 12/2020'); pg.keyboard.press('Tab')
+    pg.fill('#k-court','Ranga Reddy'); pg.fill('#k-no','OS 1/2024'); pg.click('text=Add case'); ok('No evidence yet' in pg.inner_text('#view'),'case'); snap('land')
+    for t,x in [('Download report','.html'),('GeoJSON','.geojson'),('KML','.kml'),('Back up all','.json')]:
+        with pg.expect_download() as d: pg.click(f'#view >> text="{t}"')
+        ok(d.value.suggested_filename.endswith(x),t); d.value.save_as('/tmp/dl'+x)
+    r=open('/tmp/dl.html').read(); ok('123/A' in r and 'Doc 12/2020' in r and '<b>plot' not in r and 'undefined' not in r and 'NaN' not in r,'report content')
+    ok(json.load(open('/tmp/dl.geojson'))['features'][0]['geometry']['type']=='Polygon','geojson polygon')
+    pg.fill('#r-jobs','70'); pg.keyboard.press('Tab'); ok(pg.input_value('#r-jobs')=='70','rating')
+    pg.reload(); pg.wait_for_selector('#f-name'); ok(pg.input_value('#f-survey')=='123/A','persists after reload')
+    pg.click('#view >> text=Delete >> nth=0'); pg.click('text=Press again to delete'); ok('Nothing saved' in pg.inner_text('#view'),'delete')
+    with pg.expect_file_chooser() as fc: pg.click('text=Restore a backup')
+    fc.value.set_files('/tmp/dl.json'); pg.wait_for_selector('#f-name'); ok(pg.input_value('#f-survey')=='123/A','restore')
+    # compare
+    nav('Compare'); ok(pg.locator('.cmp thead th').count()==4,'3 defaults'); pg.select_option('#addcmp',label='Kokapet'); ok(pg.locator('.cmp thead th').count()==5,'add compare'); snap('compare')
+    for f in ['jobs','value','momentum','exit','env']: pg.fill(f'[data-rate={f}] >> nth=0','90'); pg.keyboard.press('Tab')
+    ok('Held at watchlist' in pg.inner_text('.cmp') or 'Watchlist' in pg.inner_text('.cmp'),'held without legal checks')
+    pg.fill('#w-infra','50'); pg.keyboard.press('Tab'); pg.click('text=Reset weights'); ok(pg.input_value('#w-infra')=='20','reset weights'); pg.click('.cmp >> text=Remove >> nth=0'); ok(pg.locator('.cmp thead th').count()==4,'remove')
+    with pg.expect_download() as d: pg.click('text=Download CSV')
+    # infrastructure, prices
+    nav('Infrastructure'); ok(pg.locator('.item').count()==14,f"projects {pg.locator('.item').count()}"); snap('infra'); pg.select_option('#pf','Airport'); ok(pg.locator('.item').count()==3,'filter'); pg.select_option('#pf',''); pg.click('.item >> text=Show on map >> nth=0'); ok(pg.is_visible('#canvas'),'show on map')
+    nav('Prices'); ok('1,000' not in '' and '4,840' in pg.inner_text('#cu-out'),'converter'); pg.fill('#cu-v','2'); ok('9,680' in pg.inner_text('#cu-out'),'converter live'); snap('prices')
+    # calculators
+    nav('Calculators'); 
+    for k,v in dict(ltcg=0).items(): pg.fill(f'#rotation-{k}',str(v))
+    ok('₹63,04,312' in pg.inner_text('#cout') and '₹79,29,293' in pg.inner_text('#cout'),'brief figures'); pg.fill('#rotation-ltcg','12.5'); snap('calc'); pg.fill('#rotation-years1','0'); ok('above zero' in pg.inner_text('#cout'),'guard')
+    pg.click('text=Investment return'); ok('IRR' in pg.inner_text('#cout') and 'NaN' not in pg.inner_text('#cout'),'returns'); snap('returns'); pg.click('text=Reset figures'); pg.click('[role=tab] >> text=Stamp duty'); ok('₹3,75,000' in pg.inner_text('#cout'),'duty'); pg.check('#duty-gp'); ok('nil' in pg.inner_text('#cout'),'gp')
+    # law
+    nav('Law guide'); ok(pg.locator('details.q').count()==20,'20 answers'); pg.select_option('#who','nri'); ok('No.' in pg.inner_text('#buyout'),'nri farm'); pg.click('text=Read why'); ok(pg.locator('details.q[open]').count()==1,'read why'); snap('law'); pg.fill('#lawq','lake'); ok(0<pg.locator('details.q').count()<6,'law search')
+    nav('Portals'); ok(pg.locator('#view td a').count()==20,'portals'); snap('portals'); nav('Method'); snap('method')
+    pg.goto(U+'#at-17d43670-78d17450-z13'); pg.reload(); pg.wait_for_timeout(500); ok('Shared location' in pg.inner_text('#panel'),'share link opens')
+    # layouts
+    for w,h,scheme in [(390,844,'light'),(720,900,'dark'),(1360,860,'dark')]:
+        c2=b.new_context(viewport={'width':w,'height':h},color_scheme=scheme); q=c2.new_page(); q.on('pageerror',lambda e:errs.append('page error '+str(e))); q.goto(U); q.wait_for_selector('.rank li')
+        for v in ['map','compare','infrastructure','prices','calculators','land','law','portals','method']:
+            q.goto(U+'#'+v); q.wait_for_timeout(120); ok(q.evaluate('document.documentElement.scrollWidth<=innerWidth && (document.querySelector("#view").hidden || document.querySelector("#view").scrollWidth<=document.querySelector("#view").clientWidth+1)'),f'overflow {v} {w}')
+            if shots: q.screenshot(path=f'{shots}/{v}-{w}-{scheme}.png')
+        c2.close()
+    b.close()
+print(n,'checks,',len(errs),'problems'); [print(e) for e in errs]; sys.exit(bool(errs))

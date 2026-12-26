@@ -1,0 +1,26 @@
+# Data sources and licences
+
+Check these before you publish a public copy.
+
+| File | Source | Licence | Needs action |
+| --- | --- | --- | --- |
+| `districts.json`, `states.json` | vardhan-maps 0.21.0, from OpenStreetMap | ODbL 1.0 | Keep the credit; share changes to the data under ODbL |
+| `roads.json` | OpenStreetMap via Overpass and Nominatim, 26 Dec 2026 | ODbL 1.0 | Same |
+| `rail.json` | Natural Earth 1:10m | Public domain | None |
+| `stations.json` | DataMeet railways | Not confirmed | **Read the repository terms** |
+| `localities.csv` | India Post offices via india-pincode 2.5.9 | Package is MIT; original terms not confirmed | **Confirm India Post open-data terms** |
+| Street tiles | OpenStreetMap Foundation | ODbL and tile usage policy | Light traffic only; use another provider if the site grows |
+| Satellite tiles | Sentinel-2 cloudless 2016, EOX | CC BY 4.0 | Keep the credit. Later years have non-commercial terms |
+| Leaflet 1.9.4 | leafletjs.com | BSD 2-Clause | Licence included |
+
+Project status, prices and legal answers are short factual notes written for this app, with a link to each source.
+
+## Verification labels
+
+| Label | Meaning |
+| --- | --- |
+| Official | Government site, court or Act |
+| Media | News report |
+| Industry, Broker, Developer | Published by someone who may gain from the sale |
+| Open data, Reference | OpenStreetMap, Wikipedia |
+| Address confirmed | Portal address seen in a government or independent source |

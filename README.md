@@ -1,1 +1,62 @@
-# Land
+# Bhoomi Intelligence
+
+Land research and due diligence for Hyderabad's growth corridors. This is Phase 1 of the project brief, with location scoring, comparison, the rotation calculator and reports brought forward from Phase 2.
+
+## Run it
+
+```
+npm start          # serves http://localhost:8080 (needs Python 3)
+npm test           # 25 unit tests, no packages to install
+```
+
+There is no build step, server, database, API key or paid service. Any static host works.
+
+## Put it online for free
+
+**GitHub Pages:** push this folder to a public repository. In Settings, Pages, set the source to "GitHub Actions". The included workflow tests and publishes on every push to `main`.
+
+**Cloudflare Pages:** connect the repository, leave the build command empty and set the output folder to `/`.
+
+Your own copy also gets the street and satellite basemaps. The preview hosted on claude.ai cannot load outside map tiles.
+
+## What works
+
+| Area | Included |
+| --- | --- |
+| Map | Search 35,000 localities, PIN codes, coordinates and long Google Maps links; pins, boundaries, area, distance, layers, share links, GeoJSON and KML |
+| Infrastructure | 14 projects with stage, status, caution, date and sources |
+| Prices | 7 reported auction results, unit and price converter |
+| Score | 8 weighted factors, evidence coverage, legal veto |
+| Calculators | Hold or rotate, IRR and XIRR, stamp duty |
+| My land | 20-point checklist, court cases, ratings, printable report, backup |
+| Law guide | 20 answers with sources, "Can I buy it?" check |
+| Portals | 20 official sites across five states |
+
+## Known limits
+
+- Status and price records come mostly from press and industry sites. Each is labelled.
+- Six portal addresses came from the brief and were not independently confirmed.
+- ORR and highway lines are simplified and can be off by a kilometre or more on curves.
+- The RRR and Ratan Tata Road lines join named towns. They are not alignments.
+- Locality points are post offices, so some villages are missing or misplaced.
+- Score weights are untested.
+- Not built: survey parcels, zoning, FTL and flood layers, metro distances, satellite change detection, document reading, accounts, news, auctions feed, Indian languages.
+
+## Keeping it current
+
+Edit `js/content.js`. Every project, price, portal and answer carries its source there. Change `CHECKED` only after re-reading the sources. Rebuild map data with `tools/build_geo.py`.
+
+## Layout
+
+```
+index.html  css/  js/        the app
+  js/geo.js finance.js score.js   tested calculation modules
+  js/content.js                   sourced records
+  js/store.js                     saved land and downloads
+data/                        map layers and localities
+db/schema.sql                PostGIS schema for the later server version
+docs/                        architecture, API, data sources and licences
+tests/                       unit tests and a browser test
+```
+
+Not legal, financial or valuation advice.
