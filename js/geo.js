@@ -1,7 +1,7 @@
 // Geodesy, parsing and export helpers. No dependencies; tested in tests/geo.test.mjs.
 const R = 6371008.8, rad = d => d * Math.PI / 180;
-export const SQM = { sqm: 1, sqyd: 0.83612736, sqft: 0.09290304, gunta: 101.17141056, acre: 4046.8564224, hectare: 10000 };
-export const UNIT = { sqyd: 'sq yd', sqft: 'sq ft', gunta: 'guntas', acre: 'acres', hectare: 'hectares', sqm: 'sq m' };
+export const SQM = { sqm: 1, sqyd: 0.83612736, sqft: 0.09290304, gunta: 101.17141056, acre: 4046.8564224, hectare: 10000, cent: 40.468564224, ground: 222.967296 };
+export const UNIT = { sqyd: 'sq yd', sqft: 'sq ft', gunta: 'guntas', acre: 'acres', hectare: 'hectares', cent: 'cents', ground: 'grounds (Tamil Nadu)', sqm: 'sq m' };
 export const convert = (v, from, to) => v * SQM[from] / SQM[to];
 
 export function haversine(a, b) { // [lat,lng] -> metres

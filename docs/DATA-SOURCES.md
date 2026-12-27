@@ -6,8 +6,10 @@ Check these before you publish a public copy.
 | --- | --- | --- | --- |
 | `districts.json`, `states.json` | vardhan-maps 0.21.0, from OpenStreetMap | ODbL 1.0 | Keep the credit; share changes to the data under ODbL |
 | `roads.json` | OpenStreetMap via Overpass and Nominatim, 26 Dec 2026 | ODbL 1.0 | Same |
+| `roads.json`, main roads elsewhere | Natural Earth 1:10m | Public domain | None |
 | `rail.json` | Natural Earth 1:10m | Public domain | None |
-| `stations.json` | DataMeet railways | Not confirmed | **Read the repository terms** |
+| `airports.json` | OurAirports | Public domain | None |
+| `stations.json` | DataMeet railways | None stated in the repository | **Ask DataMeet, or replace** |
 | `localities.csv` | India Post offices via india-pincode 2.5.9 | Package is MIT; original terms not confirmed | **Confirm India Post open-data terms** |
 | Street tiles | OpenStreetMap Foundation | ODbL and tile usage policy | Light traffic only; use another provider if the site grows |
 | Satellite tiles | Sentinel-2 cloudless 2016, EOX | CC BY 4.0 | Keep the credit. Later years have non-commercial terms |

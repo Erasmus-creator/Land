@@ -1,12 +1,12 @@
 # Bhoomi Intelligence
 
-Land research and due diligence for Hyderabad's growth corridors. This is Phase 1 of the project brief, with location scoring, comparison, the rotation calculator and reports brought forward from Phase 2.
+Land research and due diligence for Telangana, Andhra Pradesh, Karnataka, Tamil Nadu and Maharashtra. This is Phase 1 of the project brief, with location scoring, comparison, the rotation calculator and reports brought forward from Phase 2.
 
 ## Run it
 
 ```
 npm start          # serves http://localhost:8080 (needs Python 3)
-npm test           # 25 unit tests, no packages to install
+npm test           # 28 unit tests, no packages to install
 ```
 
 There is no build step, server, database, API key or paid service. Any static host works.
@@ -23,19 +23,21 @@ Your own copy also gets the street and satellite basemaps. The preview hosted on
 
 | Area | Included |
 | --- | --- |
-| Map | Search 35,000 localities, PIN codes, coordinates and long Google Maps links; pins, boundaries, area, distance, layers, share links, GeoJSON and KML |
-| Infrastructure | 14 projects with stage, status, caution, date and sources |
-| Prices | 7 reported auction results, unit and price converter |
+| Map | State picker; search 45,000 localities, PIN codes, coordinates and long Google Maps links; pins, boundaries, area, distance, layers, share links, GeoJSON and KML |
+| Infrastructure | 40 projects in five states, with stage, status, caution, date and sources |
+| Prices | 11 reported government prices (none yet for Andhra Pradesh or Tamil Nadu), unit and price converter |
 | Score | 8 weighted factors, evidence coverage, legal veto |
-| Calculators | Hold or rotate, IRR and XIRR, stamp duty |
-| My land | 20-point checklist, court cases, ratings, printable report, backup |
-| Law guide | 20 answers with sources, "Can I buy it?" check |
-| Portals | 20 official sites across five states |
+| Calculators | Hold or rotate, IRR and XIRR, stamp duty for each state |
+| My land | 20-point checklist with steps for each state, court cases, ratings, printable report, backup |
+| Law guide | 25 answers with sources, "Can I buy it?" check |
+| Portals | 27 official sites |
 
 ## Known limits
 
 - Status and price records come mostly from press and industry sites. Each is labelled.
-- Six portal addresses came from the brief and were not independently confirmed.
+- Five portal addresses came from the brief, and four RERA addresses are standard ones. None of these were opened and checked.
+- Outside the Hyderabad region, main roads come from Natural Earth. They are generalised and many are missing, so scores there are rougher and cannot be compared across states.
+- Many project pins outside Hyderabad mark the nearest town. The app says so.
 - ORR and highway lines are simplified and can be off by a kilometre or more on curves.
 - The RRR and Ratan Tata Road lines join named towns. They are not alignments.
 - Locality points are post offices, so some villages are missing or misplaced.

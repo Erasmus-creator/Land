@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import * as g from '../js/geo.js';
 const near = (a, b, t) => assert.ok(Math.abs(a - b) <= t, `${a} vs ${b}`);
-test('units', () => { near(g.convert(1, 'acre', 'sqyd'), 4840, 1e-6); near(g.convert(1, 'acre', 'gunta'), 40, 1e-9); near(g.convert(1, 'gunta', 'sqyd'), 121, 1e-6); near(g.convert(1, 'acre', 'sqft'), 43560, 1e-6); });
+test('units', () => { near(g.convert(1, 'acre', 'sqyd'), 4840, 1e-6); near(g.convert(1, 'acre', 'gunta'), 40, 1e-9); near(g.convert(1, 'gunta', 'sqyd'), 121, 1e-6); near(g.convert(1, 'acre', 'sqft'), 43560, 1e-6); near(g.convert(1, 'acre', 'cent'), 100, 1e-9); near(g.convert(1, 'ground', 'sqft'), 2400, 1e-6); });
 test('one degree of latitude', () => near(g.haversine([17, 78], [18, 78]), 111195, 5));
 test('area of a 100 m square near Hyderabad', () => { const dy = 100 / 111195, dx = 100 / (111195 * Math.cos(17.4 * Math.PI / 180)); near(g.area([[17.4, 78.3], [17.4 + dy, 78.3], [17.4 + dy, 78.3 + dx], [17.4, 78.3 + dx]]), 10000, 2); });
 test('bow-tie is flagged', () => { assert.ok(g.selfIntersects([[0, 0], [1, 1], [0, 1], [1, 0]])); assert.ok(!g.selfIntersects([[0, 0], [0, 1], [1, 1], [1, 0]])); });

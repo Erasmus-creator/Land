@@ -11,7 +11,7 @@ with sync_playwright() as p:
     pg.on('pageerror',lambda e:errs.append('page error '+str(e)))
     nav=lambda t:(pg.click('#nav >> text='+t),pg.wait_for_timeout(120))
     snap=lambda k: shots and pg.screenshot(path=f'{shots}/{k}.png')
-    pg.goto(U); pg.wait_for_selector('.rank li'); ok(pg.locator('.rank li').count()==20,'20 ranked locations'); snap('map')
+    pg.goto(U); pg.wait_for_selector('.states button'); ok(pg.locator('.states button').count()==5,'five states'); snap('overview'); pg.click('.states >> text=Telangana'); pg.wait_for_selector('.rank li'); ok(pg.locator('.rank li').count()==31,'31 Telangana locations'); snap('map')
     pg.wait_for_timeout(700)
     # search: locality, PIN, coordinates, Google link, short link
     def find(q): pg.fill('#q',q); pg.wait_for_timeout(80); return pg.locator('#hits').inner_text()
@@ -19,7 +19,9 @@ with sync_playwright() as p:
     ok('501203' in find('501203'),'search PIN'); ok('coordinates' in find('https://maps.app.goo.gl/x'),'short link message'); ok('No match' in find('zzzzqq'),'no match')
     find('https://www.google.com/maps/@17.10,78.30,14z'); pg.keyboard.press('Enter'); ok('17.10000, 78.30000' in pg.inner_text('#panel'),'google link'); ok('Ranga Reddy' in pg.inner_text('#panel'),'district found')
     find('Vikarabad'); pg.keyboard.press('Enter')
-    find('Coimbatore'); pg.keyboard.press('Enter'); ok('only for the Hyderabad' in pg.inner_text('#panel'),'outside coverage')
+    find('682001'); pg.keyboard.press('Enter'); ok('Outside the five' in pg.inner_text('#panel'),'outside coverage')
+    find('Mahabalipuram'); pg.keyboard.press('Enter'); ok('Tamil Nadu' in pg.inner_text('#panel'),'coast point placed')
+    find('Baramati'); pg.keyboard.press('Enter'); ok('Maharashtra' in pg.inner_text('#panel') and 'NaN' not in pg.inner_text('#panel'),'any village in Maharashtra')
     find('17.4367, 78.1745'); pg.keyboard.press('Enter')
     # map click, pin, measure, polygon
     bx=pg.locator('#canvas').bounding_box(); at=lambda x,y:(pg.mouse.click(bx['x']+x,bx['y']+y),pg.wait_for_timeout(60))
@@ -29,10 +31,10 @@ with sync_playwright() as p:
     pg.click('#tools >> text=Draw boundary'); at(300,300); at(420,300); at(300,400); at(420,400); ok('cross' in pg.inner_text('#drawout'),'crossing warned'); pg.click('#draw >> text=Undo point'); pg.click('#draw >> text=Undo point'); at(420,400); at(300,400); ok('acres' in pg.inner_text('#drawout'),'area shown'); snap('draw')
     pg.click('#draw >> text=Finish'); ok('acres' in pg.inner_text('#panel'),'area in panel'); pg.click('#panel >> text=Save to My land'); ok('(1)' in pg.inner_text('#nav'),'nav count')
     # layers
-    pg.click('#layers summary'); k=pg.locator('#layerlist input[type=checkbox]').count(); ok(k==11,f'layers {k}')
+    pg.click('#layers summary'); k=pg.locator('#layerlist input[type=checkbox]').count(); ok(k==13,f'layers {k}')
     for i in range(k): 
         pg.click(f'#ly{i}'); pg.click(f'#ly{i}')
-    pg.check('#ly6'); snap('layers'); pg.uncheck('#ly6'); pg.click('#layers summary')
+    pg.check('#ly7'); snap('layers'); pg.uncheck('#ly7'); pg.click('#layers summary')
     # my land
     pg.click('#panel >> text=Open due diligence'); pg.wait_for_selector('#f-name'); 
     pg.fill('#f-name','Test <b>plot</b>'); pg.keyboard.press('Tab'); ok('Test <b>plot</b>' in pg.locator('#f-name').input_value(),'name escaped')
@@ -57,20 +59,39 @@ with sync_playwright() as p:
     pg.fill('#w-infra','50'); pg.keyboard.press('Tab'); pg.click('text=Reset weights'); ok(pg.input_value('#w-infra')=='20','reset weights'); pg.click('.cmp >> text=Remove >> nth=0'); ok(pg.locator('.cmp thead th').count()==4,'remove')
     with pg.expect_download() as d: pg.click('text=Download CSV')
     # infrastructure, prices
-    nav('Infrastructure'); ok(pg.locator('.item').count()==14,f"projects {pg.locator('.item').count()}"); snap('infra'); pg.select_option('#pf','Airport'); ok(pg.locator('.item').count()==3,'filter'); pg.select_option('#pf',''); pg.click('.item >> text=Show on map >> nth=0'); ok(pg.is_visible('#canvas'),'show on map')
+    nav('Infrastructure'); ok(pg.locator('.item').count()==17,f"projects {pg.locator('.item').count()}"); snap('infra'); pg.select_option('#pf','Airport'); ok(pg.locator('.item').count()==3,'filter'); pg.select_option('#pf',''); pg.click('.item >> text=Show on map >> nth=0'); ok(pg.is_visible('#canvas'),'show on map')
     nav('Prices'); ok('1,000' not in '' and '4,840' in pg.inner_text('#cu-out'),'converter'); pg.fill('#cu-v','2'); ok('9,680' in pg.inner_text('#cu-out'),'converter live'); snap('prices')
     # calculators
     nav('Calculators'); 
     for k,v in dict(ltcg=0).items(): pg.fill(f'#rotation-{k}',str(v))
     ok('₹63,04,312' in pg.inner_text('#cout') and '₹79,29,293' in pg.inner_text('#cout'),'brief figures'); pg.fill('#rotation-ltcg','12.5'); snap('calc'); pg.fill('#rotation-years1','0'); ok('above zero' in pg.inner_text('#cout'),'guard')
-    pg.click('text=Investment return'); ok('IRR' in pg.inner_text('#cout') and 'NaN' not in pg.inner_text('#cout'),'returns'); snap('returns'); pg.click('text=Reset figures'); pg.click('[role=tab] >> text=Stamp duty'); ok('₹3,75,000' in pg.inner_text('#cout'),'duty'); pg.check('#duty-gp'); ok('nil' in pg.inner_text('#cout'),'gp')
+    pg.click('text=Investment return'); ok('IRR' in pg.inner_text('#cout') and 'NaN' not in pg.inner_text('#cout'),'returns'); snap('returns'); pg.click('text=Reset figures'); pg.click('[role=tab] >> text=Stamp duty'); ok('₹3,75,000' in pg.inner_text('#cout'),'duty'); pg.select_option('#duty-area','gp'); ok('2%' in pg.inner_text('#cout'),'gp'); pg.select_option('#duty-st','TN'); ok('₹5,50,000' in pg.inner_text('#cout'),'TN duty'); pg.select_option('#duty-st','MH'); ok('₹3,80,000' in pg.inner_text('#cout'),'MH duty'); snap('duty')
     # law
-    nav('Law guide'); ok(pg.locator('details.q').count()==20,'20 answers'); pg.select_option('#who','nri'); ok('No.' in pg.inner_text('#buyout'),'nri farm'); pg.click('text=Read why'); ok(pg.locator('details.q[open]').count()==1,'read why'); snap('law'); pg.fill('#lawq','lake'); ok(0<pg.locator('details.q').count()<6,'law search')
-    nav('Portals'); ok(pg.locator('#view td a').count()==20,'portals'); snap('portals'); nav('Method'); snap('method')
+    nav('Law guide'); ok(pg.locator('details.q').count()==20,'20 Telangana answers'); pg.select_option('#who','nri'); ok('No.' in pg.inner_text('#buyout'),'nri farm'); pg.click('text=Read why'); ok(pg.locator('details.q[open]').count()==1,'read why'); snap('law'); pg.fill('#lawq','lake'); ok(0<pg.locator('details.q').count()<6,'law search')
+    nav('Portals'); ok(pg.locator('#view td a').count()==13,'portals'); snap('portals'); nav('Method'); snap('method')
+    want=dict(AP=(18,7),KA=(15,6),TN=(15,6),MH=(20,7))
+    for st,(nl,np) in want.items():
+        nav('Map'); pg.select_option('#st',st); pg.wait_for_timeout(300); ok(pg.locator('.rank li').count()==nl,f"{st} locations {pg.locator('.rank li').count()}"); ok('NaN' not in pg.inner_text('#panel') and 'undefined' not in pg.inner_text('#panel'),st+' panel'); snap('map-'+st)
+        pg.click('.rank button >> nth=0'); pg.wait_for_timeout(100); t=pg.inner_text('#panel'); ok('Straight-line' in t and 'NaN' not in t and 'undefined' not in t,st+' location'); snap('loc-'+st)
+        nav('Compare'); ok('NaN' not in pg.inner_text('#view'),st+' compare'); nav('Infrastructure'); ok(pg.locator('.item').count()==np,f"{st} projects {pg.locator('.item').count()}")
+        nav('Prices'); ok('undefined' not in pg.inner_text('#view'),st+' prices'); snap('prices-'+st)
+        nav('Law guide'); ok('Telangana' not in ' '.join(pg.locator('details.q summary').all_inner_texts()),st+' law filter'); snap('law-'+st)
+        nav('Portals'); ok('Bhu Bharati' not in pg.inner_text('#view'),st+' portals')
+    nav('Law guide'); pg.select_option('#buyst','MH'); ok('farmer' in pg.inner_text('#buyout'),'MH farm rule'); pg.click('text=Read why'); ok('Maharashtra' in pg.inner_text('details.q[open] summary'),'MH answer opens')
+    pg.select_option('#st',''); nav('Infrastructure'); snap('infra-all'); nav('Compare')
     pg.goto(U+'#at-17d43670-78d17450-z13'); pg.reload(); pg.wait_for_timeout(500); ok('Shared location' in pg.inner_text('#panel'),'share link opens')
+    # online basemaps, with stand-in tiles
+    px=__import__('base64').b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkaPhfDwAE/wH9BYmZ5QAAAABJRU5ErkJggg==')
+    c3=b.new_context(viewport={'width':1040,'height':900}); q=c3.new_page()
+    for h in ('openstreetmap.org','eox.at'): q.route(f'**/*{h}/**',lambda r:r.fulfill(body=px,content_type='image/png'))
+    q.goto(U); q.wait_for_selector('#bases input',state='attached'); q.click('#layers summary')
+    for i in (1,2):
+        q.check(f'#bases input >> nth={i}'); q.wait_for_timeout(300); ok(q.locator('.leaflet-tile').count()>0 and all(q.evaluate(f'getComputedStyle(document.querySelector("path.{k}")).fill')=='none' for k in ('di','st')),f'basemap {i} visible')
+    q.check('#bases input >> nth=0'); ok(q.evaluate('getComputedStyle(document.querySelector("path.st")).fill')!='none','plain map filled'); q.click('#layers summary')
+    m=q.locator('#tools button >> nth=2').bounding_box(); l=q.locator('#layers').bounding_box(); ok(m['x']+m['width']<=l['x'] or m['y']>=l['y']+l['height'],'Measure not covered'); c3.close()
     # layouts
     for w,h,scheme in [(390,844,'light'),(720,900,'dark'),(1360,860,'dark')]:
-        c2=b.new_context(viewport={'width':w,'height':h},color_scheme=scheme); q=c2.new_page(); q.on('pageerror',lambda e:errs.append('page error '+str(e))); q.goto(U); q.wait_for_selector('.rank li')
+        c2=b.new_context(viewport={'width':w,'height':h},color_scheme=scheme); q=c2.new_page(); q.on('pageerror',lambda e:errs.append('page error '+str(e))); q.goto(U); q.click('.states button >> nth=1'); q.wait_for_selector('.rank li')
         for v in ['map','compare','infrastructure','prices','calculators','land','law','portals','method']:
             q.goto(U+'#'+v); q.wait_for_timeout(120); ok(q.evaluate('document.documentElement.scrollWidth<=innerWidth && (document.querySelector("#view").hidden || document.querySelector("#view").scrollWidth<=document.querySelector("#view").clientWidth+1)'),f'overflow {v} {w}')
             if shots: q.screenshot(path=f'{shots}/{v}-{w}-{scheme}.png')

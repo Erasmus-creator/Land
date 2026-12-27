@@ -41,4 +41,14 @@ export function rotation(i) {
   const line = (y, which) => y <= n1 ? grow(price, i.growth1, y) : which === 'hold' ? grow(value1, i.growthHold ?? i.growth1, y - n1) : grow(buy2, i.growth2, y - n1);
   return { invested, value1, net1, tax1, cash1, profit1: cash1 - invested, buy2, rotated, hold, advantage: rotated - hold, breakEvenGrowth: be, friction: value1 - buy2, line, years: n1 + n2 };
 }
-export const registration = (value, gramPanchayat) => ({ stamp: value * .055, transfer: gramPanchayat ? 0 : value * .015, fee: value * (gramPanchayat ? .02 : .005), total: value * .075 });
+// Sale deed charges by state and area. Rows: [label, amount]. Rates as reported in 2026; see the law guide for sources.
+export const DUTY_AREAS = { TG: [['urban', 'Town or city'], ['gp', 'Gram panchayat']], AP: [['all', 'All areas']], KA: [['urban', 'Bengaluru city'], ['gp', 'Gram panchayat']], TN: [['all', 'All areas']], MH: [['metro', 'Pune, Thane or Nagpur'], ['mumbai', 'Mumbai'], ['gp', 'Gram panchayat']] };
+export function registration(v, st = 'TG', area) {
+  const a = DUTY_AREAS[st].some(x => x[0] === area) ? area : DUTY_AREAS[st][0][0], r = [];
+  if (st === 'TG') r.push(['Stamp duty, 5.5%', v * .055], ...(a === 'gp' ? [['Registration fee, 2%', v * .02]] : [['Transfer duty, 1.5%', v * .015], ['Registration fee, 0.5%', v * .005]]));
+  if (st === 'AP') r.push(['Stamp duty, 5%', v * .05], ['Transfer duty, 1.5%', v * .015], ['Registration fee, 1%', v * .01]);
+  if (st === 'KA') r.push(['Stamp duty, 5%', v * .05], ['Cess, 10% of the duty', v * .005], a === 'gp' ? ['Surcharge, 3% of the duty', v * .0015] : ['Surcharge, 2% of the duty', v * .001], ['Registration fee, 2%', v * .02]);
+  if (st === 'TN') r.push(['Stamp duty, 7%', v * .07], ['Registration fee, 4%', v * .04]);
+  if (st === 'MH') r.push(a === 'mumbai' ? ['Stamp duty and cess, 6%', v * .06] : a === 'gp' ? ['Stamp duty, about 4%', v * .04] : ['Stamp duty, cess and local tax, 7%', v * .07], ['Registration fee, 1% up to ₹30,000', Math.min(30000, v * .01)]);
+  const total = r.reduce((s, x) => s + x[1], 0); return { rows: r, total, pct: v ? total / v * 100 : 0, area: a };
+}

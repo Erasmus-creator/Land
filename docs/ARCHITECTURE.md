@@ -53,4 +53,4 @@ Every record returns `source_url`, `published_on`, `retrieved_on`, `verification
 1. **Evidence:** open each official portal, confirm addresses, replace press sources with gazette notices, add HMDA lake notifications by survey number.
 2. **Layers:** zoning and FTL for one mandal as a pilot, with stated alignment error.
 3. **Server:** accounts, documents, price records.
-4. **Reach:** Telugu and Hindi, then Andhra Pradesh and Karnataka modules with their own laws.
+4. **Reach:** Telugu, Hindi, Kannada, Tamil and Marathi; detailed roads and more projects for the four newer states.

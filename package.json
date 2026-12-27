@@ -1,2 +1,2 @@
-{"name":"bhoomi-intelligence","version":"0.1.0","description":"Land research and due diligence for Hyderabad's growth corridors","license":"MIT","type":"module","private":false,
+{"name":"bhoomi-intelligence","version":"0.2.0","description":"Land research and due diligence for five Indian states","license":"MIT","type":"module","private":false,
 "scripts":{"start":"python3 -m http.server 8080","test":"node --test tests/*.test.mjs"}}
