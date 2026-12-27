@@ -24,10 +24,14 @@ Your own copy also gets the street and satellite basemaps. The preview hosted on
 | Area | Included |
 | --- | --- |
 | Map | State picker; search 45,000 localities, PIN codes, coordinates and long Google Maps links; pins, boundaries, area, distance, layers, share links, GeoJSON and KML |
+| Home | Growth and price matrix, places to research first, dated events, auctions, watchlist, your land and warnings. Panels can be hidden |
+| Auctions | Reported HMDA and BDA rounds, with starting prices and results kept apart |
+| Then and now | Two satellite years side by side, 2016 to 2025 |
+| Data status | Freshness, coverage by state, every source, automatic record checks |
 | Alpha Radar | Ranks 109 locations or scans every village within 200 km; growth map, project impact zones, scenarios with a chance simulation, price ceiling, budget finder, hold or rotate, history cases, fixed-question analyst, reports |
 | Investment Navigator | Works back from money, target and years to the growth needed; matches places by budget; links to listing sites; checks ads you paste in for cost, price, gaps and risks; compares up to ten; tests splitting or re-investing the money; saves searches and exports a report |
 | Infrastructure | 40 projects in five states, with stage, status, caution, date and sources |
-| Prices | 11 reported government prices (none yet for Andhra Pradesh or Tamil Nadu), unit and price converter |
+| Prices | 12 reported government prices (none yet for Andhra Pradesh or Tamil Nadu), asking and government values side by side, sales you collect with middle value and trend, unit converter |
 | Score | 8 weighted factors, evidence coverage, legal veto |
 | Calculators | Hold or rotate, IRR and XIRR, stamp duty for each state |
 | My land | 20-point checklist with steps for each state, court cases, ratings, printable report, backup |
@@ -44,7 +48,7 @@ Your own copy also gets the street and satellite basemaps. The preview hosted on
 - The RRR and Ratan Tata Road lines join named towns. They are not alignments.
 - Locality points are post offices, so some villages are missing or misplaced.
 - Score weights are untested, in both the main score and Alpha Radar. No backtest is possible without registered sale prices.
-- Alpha Radar uses government values for 31 places near Hyderabad only. It has no satellite, sales-count or live news data.
+- Alpha Radar uses government values for 33 places near Hyderabad only. It has no satellite, sales-count or live news data.
 - Investment Navigator bundles no advertisements and fetches none, because listing sites publish no reuse permission. Asking prices cover 37 places and are not sale prices. No live monitoring.
 - GO 111 is flagged by mandal and by distance to the two lakes, not by the official village list.
 - Not built: survey parcels, zoning, FTL and flood layers, metro distances, satellite change detection, document reading, accounts, news, auctions feed, Indian languages.
@@ -62,6 +66,7 @@ index.html  css/  js/        the app
   js/radar.js                     tested Alpha Radar engine
   js/radar-data.js                its evidence: government values, history, dates
   js/radar-ui.js                  its pages
+  js/desk.js, desk-data.js, desk-ui.js   home, auctions, satellite, prices, portfolio, data checks
   js/nav.js                       tested Investment Navigator engine: goal, match, ad reader, deal, splits, cycles
   js/nav-data.js                  asking prices with sources, site links, seller questions
   js/nav-ui.js                    its pages
@@ -73,3 +78,16 @@ tests/                       unit tests and a browser test
 ```
 
 Not legal, financial or valuation advice.
+
+## Optional: weekly source check
+
+Free on GitHub. It tests every record and source link each Monday and writes `data/status.json`, which the Data status page shows. It does not change prices or project records.
+
+Folders that start with a dot are skipped by drag and drop, so add it by hand once:
+
+1. In the repository choose **Add file**, then **Create new file**.
+2. Name it `.github/workflows/weekly-check.yml`.
+3. Paste in the contents of `.github/workflows/weekly-check.yml` from the download, then commit.
+4. If the push step fails, open **Settings, Actions, General** and allow workflows to read and write.
+
+Satellite pictures from 2018 onward are CC BY-NC-SA 4.0. Remove them, or buy a licence from EOX, before charging for this site.

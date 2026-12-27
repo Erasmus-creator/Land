@@ -1,5 +1,6 @@
 // Sourced content. Every record carries where it came from and when it was checked. Update CHECKED when you re-verify.
-export const CHECKED = '26 Dec 2026';
+export const CHECKED = '26 Dec 2026', CHECKED_ISO = '2026-12-26';
+import { CONFLICTS } from './desk-data.js';
 const S = (name, url, kind = 'Media') => ({ name, url, kind });
 
 export const STATES = { // view = [lat, lng, zoom]
@@ -98,6 +99,7 @@ PROJECTS.forEach(p => { p.st ||= ['TG']; if (NEAR_TOWN.has(p.id)) p.approx = tru
 const sqm = x => Math.round(x * .83612736);
 const cr = x => Math.round(x * 1e7 / 4840);
 export const PRICES = [
+  { place: 'Bachupally', date: '2026-11-20', type: 'Auction result', by: 'HMDA', rate: 49737, said: '₹49,737 a sq yd average', note: '40 of 50 plots reported sold; top bid ₹60,500. A later report says 35 plots', src: S('The Hans India', 'https://www.thehansindia.com/news/cities/hyderabad/hmda-bachupally-e-auction-fetches-rs-5543-crore-1144249') },
   { place: 'Raidurg', date: '2026-05-28', type: 'Auction result', by: 'TGIIC', rate: cr(237), said: '₹237 crore an acre', note: '6.29 acres, multi-use, reserve ₹139 crore', lat: 17.4418, lng: 78.3772, src: S('NewsMeter', 'https://newsmeter.in/hyderabad/rs-237-crore-per-acre-land-prices-in-hyderabads-raidurg-hit-new-high-at-tgiic-auction-768936'), approx: true },
   { place: 'Kokapet, Neopolis', date: '2025-11-28', type: 'Auction result', by: 'HMDA', rate: cr(151.25), said: '₹151.25 crore an acre', note: '4.03 acres; highest Neopolis price', lat: 17.3847, lng: 78.3203, src: S('eAuctionsIndia', 'https://www.eauctionsindia.com/blog-details/hmda-plots-how-are-hmda-plots-auctioned-how-to-participate', 'Industry') },
   { place: 'Kokapet, Neopolis', date: '2026-09-09', type: 'Auction result', by: 'HMDA', rate: cr(120), said: '₹120 crore an acre', note: 'One bid, at the floor price, for Plot 17', lat: 17.3847, lng: 78.3203, src: S('BiddingPulse', 'https://biddingpulse.com/auctions/hmda-hyderabad/neopolis-golden-mile-parcels-sep-2026', 'Industry') },
@@ -212,6 +214,8 @@ export function canBuy(who, land, st) { st ||= 'TG'; // guided check: [tone, mes
   return ['good', who === 'resident' ? 'Yes, once title, approval and zoning are clear.' : 'Yes for residential or commercial property, paid through banking channels.', who === 'resident' ? 13 : 12];
 }
 export const DATASETS = [
+  ['Satellite, 2018 to 2025', 'EOxCloudless by EOX, Copernicus Sentinel-2', 'https://cloudless.eox.at/', 'CC BY-NC-SA 4.0, non-commercial', 'Yearly blends at about 10 m. No single date.'],
+  ['Terrain map', 'OpenTopoMap', 'https://opentopomap.org/about', 'CC BY-SA', 'Online only.'],
   ['Asking prices for plots', '37 places, from broker, listing and industry pages named on each place', '#navigator', 'Individual figures quoted with their source', 'What sellers ask, not sale prices. Reuse terms not confirmed.'],
   ['District and state boundaries', 'vardhan-maps, from OpenStreetMap', 'https://www.npmjs.com/package/vardhan-maps', 'ODbL 1.0', 'Approximate. Not survey-grade.'],
   ['Outer Ring Road and highways near Hyderabad', 'OpenStreetMap, read 26 Dec 2026', 'https://www.openstreetmap.org/copyright', 'ODbL 1.0', 'Joined through way centres, so lines can be off by a kilometre or more on curves.'],
@@ -223,3 +227,5 @@ export const DATASETS = [
   ['Localities', 'India Post offices, via india-pincode', 'https://www.npmjs.com/package/india-pincode', 'MIT package; source terms unverified', 'Post offices, not every village. Coordinates that clashed with their PIN or district were removed, but errors remain.'],
   ['Street basemap', 'OpenStreetMap tiles', 'https://operations.osmfoundation.org/policies/tiles/', 'ODbL; tile policy applies', 'Light use only. Self-hosted copy only.'],
   ['Satellite basemap', 'Sentinel-2 cloudless 2016 by EOX', 'https://s2maps.eu/', 'CC BY 4.0', '2016 mosaic at 10 m. Self-hosted copy only.']];
+
+for (const p of PROJECTS) if (CONFLICTS[p.id]) p.conflict = CONFLICTS[p.id];

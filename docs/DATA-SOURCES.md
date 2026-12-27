@@ -29,3 +29,6 @@ Project status, prices and legal answers are short factual notes written for thi
 | Industry, Broker, Developer | Published by someone who may gain from the sale |
 | Open data, Reference | OpenStreetMap, Wikipedia |
 | Address confirmed | Portal address seen in a government or independent source |
+
+
+Satellite: EOxCloudless by EOX (modified Copernicus Sentinel data). 2016 is CC BY 4.0; 2018 to 2025 are CC BY-NC-SA 4.0, non-commercial. Terrain: OpenTopoMap, CC BY-SA. Tiles load from their servers; none are stored here.

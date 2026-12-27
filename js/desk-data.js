@@ -1,0 +1,26 @@
+// Auctions, dated events and satellite years. Every row carries its source.
+const S = (name, url, kind = 'Industry') => ({ name, url, kind }), PN = S('Property Nivesh, from the HMDA notice', 'https://propertynivesh.in/blog/hmda-plot-scheme'), BP = S('BiddingPulse', 'https://biddingpulse.com/auctions/bda-bengaluru');
+// state: soon, held (result not found), sold. reserve and avg are ₹ per sq yd. date = auction day.
+export const AUCTIONS = [
+  { st: 'TG', by: 'HMDA', place: 'Khanamet, Serilingampally', date: '2026-12-14', state: 'held', lots: '2 parcels, 0.21 and 1.39 acres', reserve: 204545, emd: '₹5 crore each', src: [PN] },
+  { st: 'TG', by: 'HMDA', place: 'Mokila', loc: 'loc-mokila', date: '2026-12-15', state: 'held', lots: '61 plots, 300 to 500 sq yd', reserve: 55000, emd: '₹5 lakh a plot', note: 'The same source reports a registration problem linked to survey number 96/P. Ask HMDA about it before bidding.', src: [PN] },
+  { st: 'TG', by: 'HMDA', place: 'Shabad', date: '2026-12-16', state: 'held', lots: '35 plots of 300 sq yd', reserve: 25000, emd: '₹2 lakh a plot', src: [PN] },
+  { st: 'TG', by: 'HMDA', place: 'Thurkayamjal', date: '2026-12-19', state: 'held', lots: '11 plots, 600 to 1,146 sq yd', reserve: 50000, emd: '₹3 lakh a plot', src: [PN] },
+  { st: 'TG', by: 'HMDA', place: 'Kistareddypet, Ameenpur', date: '2026-12-21', state: 'held', lots: '1 parcel, 1,452 sq yd', reserve: 22000, src: [PN] },
+  { st: 'KA', by: 'BDA', place: 'Bengaluru, several layouts', date: '2026-12-21', state: 'held', lots: 'Reports list 55, 93 or 153 sites for the December rounds', emd: '₹4 lakh a site', src: [S('eAuctionsIndia, Dec 2026', 'https://www.eauctionsindia.com/blog-details/bda-e-auction-residential-commercial-sites-bengaluru'), BP] },
+  { st: 'TG', by: 'HMDA', place: 'Bachupally', date: '2026-11-20', state: 'sold', lots: '40 of 50 plots sold', avg: 49737, top: 60500, note: 'A later report says 35 plots, not 40.', src: [S('The Hans India, 21 Nov 2026', 'https://www.thehansindia.com/news/cities/hyderabad/hmda-bachupally-e-auction-fetches-rs-5543-crore-1144249', 'Media'), PN] },
+  { st: 'TG', by: 'HMDA', place: 'Neopolis and Moosapet', loc: 'loc-kokapet', date: '2026-11-27', state: 'none', lots: '2 large parcels, no bids', src: [S('South Matters, Nov 2026', 'https://www.southmatters.com/telangana/hmda-kokapet-neopolis-moosapet-land-auction-no-bids-2026/', 'Media')] },
+  { st: 'TG', by: 'HMDA', place: 'Inmulnarva, Kothur', loc: 'loc-kothur', date: '2026-09-03', state: 'sold', lots: '20 of 60 plots sold', top: 21000, note: 'Two in three plots found no buyer.', src: [PN] },
+  { st: 'TG', by: 'HMDA', place: 'Mokila', loc: 'loc-mokila', date: '2026-09-02', state: 'sold', lots: '32 plots sold', avg: 63511, top: 87500, src: [S('Deccan Chronicle, 3 Sep 2026', 'https://www.deccanchronicle.com/southern-states/telangana/hmda-e-auction-draws-strong-response-1984372', 'Media')] },
+  { st: 'TG', by: 'HMDA', place: 'Bachupally', date: '2026-09-02', state: 'sold', lots: '25 plots sold', avg: 51991, top: 67500, src: [S('Telangana Today, Sep 2026', 'https://telanganatoday.com/hmda-fetches-rs-101-51-crore-revenue-through-mokila-bachupally-e-auction-of-plots', 'Media')] },
+  { st: 'TG', by: 'HMDA', place: 'Mokila', loc: 'loc-mokila', date: '2026-06-30', state: 'sold', lots: '100 of 100 plots sold', avg: 75640, top: 109500, src: [S('The Hans India, 1 Jul 2026', 'https://www.thehansindia.com/telangana/hmdas-mokila-e-auction-fetches-rs-231650-cr-1092354', 'Media')] },
+  { st: 'TG', by: 'HMDA', place: 'Medipally', date: '2026-06-24', state: 'sold', lots: '63 of 68 plots sold', avg: 56260, top: 80000, src: [PN] }];
+const NT = S('DMC Education tender tracker, 24 Nov 2026', 'https://dmc-education.com/2026/11/24/nhai-major-civil-tenders-2026-14-mega-highway-projects-worth-%E2%82%B978773-crore-check-locations-tender-ids-deadlines/');
+export const EVENTS = [ // near-term dates worth watching. Third-party reports, so check the portal
+  { date: '2026-12-30', pr: 'rrr-n', st: ['TG'], text: 'Bid deadline listed for the two northern Regional Ring Road packages, ₹4,135.60 crore and ₹3,727.32 crore', src: NT },
+  { date: '2027-01-15', pr: 'ap-orr', st: ['AP'], text: 'Bids due for the two Amaravati Outer Ring Road packages, to be opened on 18 January', src: NT }];
+export const CONFLICTS = { 'rrr-n': { text: 'Sources disagree on the tender. A property developer’s page says fresh tenders were still awaited in November 2026. A tender tracker lists two live packages with bids due 30 December 2026. Check etenders.gov.in.', src: [S('VMR status page', 'https://vmr.in/blogs/regional-ring-road-hyderabad', 'Developer'), NT] } };
+// EOX Sentinel-2 cloudless yearly mosaics. 2016 is CC BY 4.0; 2018 onward is CC BY-NC-SA 4.0, for non-commercial use only.
+export const YEARS = [2016, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+export const tiles = y => `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless${y === 2016 ? '' : '-' + y}_3857/default/g/{z}/{y}/{x}.jpg`;
+export const credit = y => `<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless ${y}</a> by EOX, modified Copernicus Sentinel data, ${y === 2016 ? 'CC BY 4.0' : 'CC BY-NC-SA 4.0'}`;
