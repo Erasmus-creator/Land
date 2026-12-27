@@ -8,12 +8,12 @@ export const STATES = { // view = [lat, lng, zoom]
 export const stateCode = name => Object.keys(STATES).find(k => STATES[k].name === name);
 const L = (st, region, list) => list.map(([name, lat, lng]) => ({ id: 'loc-' + name.toLowerCase().replace(/[^a-z]+/g, '-'), name, region, lat, lng, st, preset: true }));
 export const LOCATIONS = [ // research starting points, not recommendations. Coordinates: India Post, GeoNames, OSM
-  ...L('TG', 'West Hyderabad', [['Kokapet', 17.3847, 78.3203], ['Mokila', 17.4367, 78.1745], ['Shankarpally', 17.4511, 78.1310], ['Chevella', 17.3104, 78.1379]]),
-  ...L('TG', 'South Hyderabad', [['Shadnagar', 17.0686, 78.2080], ['Kadthal', 16.9848, 78.4995], ['Kandukur', 17.0655, 78.4865], ['Maheshwaram', 17.1351, 78.4338]]),
-  ...L('TG', 'East Hyderabad', [['Ghatkesar', 17.4518, 78.6829], ['Bibinagar', 17.4715, 78.7949], ['Yadagirigutta', 17.5896, 78.9443]]),
-  ...L('TG', 'North Hyderabad', [['Medchal', 17.6352, 78.4762], ['Toopran', 17.8444, 78.4777], ['Kompally', 17.5449, 78.4904]]),
+  ...L('TG', 'West Hyderabad', [['Kokapet', 17.3847, 78.3203], ['Tellapur', 17.4675, 78.2828], ['Moinabad', 17.3265, 78.2741], ['Vikarabad', 17.3372, 77.9073], ['Mokila', 17.4367, 78.1745], ['Shankarpally', 17.4511, 78.1310], ['Chevella', 17.3104, 78.1379]]),
+  ...L('TG', 'South Hyderabad', [['Shadnagar', 17.0686, 78.2080], ['Kothur', 17.1485, 78.2871], ['Shamshabad', 17.2637, 78.3873], ['Kadthal', 16.9848, 78.4995], ['Kandukur', 17.0655, 78.4865], ['Maheshwaram', 17.1351, 78.4338]]),
+  ...L('TG', 'East Hyderabad', [['Ghatkesar', 17.4518, 78.6829], ['Bibinagar', 17.4715, 78.7949], ['Bhongir', 17.5215, 78.8942], ['Choutuppal', 17.2585, 78.8991], ['Keesara', 17.5245, 78.6680], ['Yadagirigutta', 17.5896, 78.9443]]),
+  ...L('TG', 'North Hyderabad', [['Medchal', 17.6352, 78.4762], ['Toopran', 17.8444, 78.4777], ['Gajwel', 17.8482, 78.6829], ['Kompally', 17.5449, 78.4904]]),
   ...L('TG', 'Southeast Hyderabad', [['Adibatla', 17.2247, 78.5425], ['Ibrahimpatnam', 17.1974, 78.6505], ['Yacharam', 17.0423, 78.6646]]),
-  ...L('TG', 'Northwest Hyderabad', [['Sangareddy', 17.6265, 78.0868], ['Patancheru', 17.5349, 78.2644], ['Isnapur', 17.5447, 78.1976]]),
+  ...L('TG', 'Northwest Hyderabad', [['Sangareddy', 17.6265, 78.0868], ['Sadasivpet', 17.6185, 77.9622], ['Patancheru', 17.5349, 78.2644], ['Isnapur', 17.5447, 78.1976]]),
   ...L('TG', 'Other Telangana', [['Zaheerabad', 17.6815, 77.6074], ['Warangal', 17.9784, 79.5941], ['Karimnagar', 18.4392, 79.1286], ['Nizamabad', 18.6715, 78.0988], ['Khammam', 17.2477, 80.1437], ['Mahabubnagar', 16.7439, 77.9860], ['Siddipet', 18.1048, 78.8486], ['Nalgonda', 17.0544, 79.2671], ['Suryapet', 17.1405, 79.6205], ['Ramagundam', 18.7550, 79.4740], ['Adilabad', 19.6720, 78.5359]]),
   ...L('AP', 'Capital region', [['Amaravati', 16.5140, 80.5160], ['Vijayawada', 16.5074, 80.6466], ['Mangalagiri', 16.4308, 80.5682], ['Guntur', 16.2997, 80.4573], ['Gannavaram', 16.5409, 80.8021]]),
   ...L('AP', 'North coast', [['Bhogapuram', 18.0327, 83.4950], ['Visakhapatnam', 17.6801, 83.2016], ['Anakapalle', 17.6913, 83.0040], ['Vizianagaram', 18.1169, 83.4115], ['Kakinada', 16.9604, 82.2381], ['Rajamahendravaram', 17.0052, 81.7778]]),
@@ -216,6 +216,7 @@ export const DATASETS = [
   ['Outer Ring Road and highways near Hyderabad', 'OpenStreetMap, read 26 Dec 2026', 'https://www.openstreetmap.org/copyright', 'ODbL 1.0', 'Joined through way centres, so lines can be off by a kilometre or more on curves.'],
   ['Main roads in other areas', 'Natural Earth 1:10m', 'https://www.naturalearthdata.com/', 'Public domain', 'Generalised. Many state highways and newer expressways are missing.'],
   ['Airports', 'OurAirports', 'https://ourairports.com/data/', 'Public domain', 'Airports with scheduled flights only.'],
+  ['Town populations', 'GeoNames, via geonamescache', 'https://www.geonames.org/', 'CC BY 4.0', '3,300 towns of 5,000 people or more. Mostly from the 2011 census, so growth since then is missing.'],
   ['Railway lines', 'Natural Earth 1:10m', 'https://www.naturalearthdata.com/', 'Public domain', 'Generalised.'],
   ['Railway stations', 'DataMeet railways', 'https://github.com/datameet/railways', 'No licence stated', 'Published openly in 2016 without a licence file. New stations may be missing.'],
   ['Localities', 'India Post offices, via india-pincode', 'https://www.npmjs.com/package/india-pincode', 'MIT package; source terms unverified', 'Post offices, not every village. Coordinates that clashed with their PIN or district were removed, but errors remain.'],

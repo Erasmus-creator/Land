@@ -6,7 +6,7 @@ Land research and due diligence for Telangana, Andhra Pradesh, Karnataka, Tamil 
 
 ```
 npm start          # serves http://localhost:8080 (needs Python 3)
-npm test           # 28 unit tests, no packages to install
+npm test           # 43 unit tests, no packages to install
 ```
 
 There is no build step, server, database, API key or paid service. Any static host works.
@@ -24,6 +24,7 @@ Your own copy also gets the street and satellite basemaps. The preview hosted on
 | Area | Included |
 | --- | --- |
 | Map | State picker; search 45,000 localities, PIN codes, coordinates and long Google Maps links; pins, boundaries, area, distance, layers, share links, GeoJSON and KML |
+| Alpha Radar | Ranks 109 locations or scans every village within 200 km; growth map, project impact zones, scenarios with a chance simulation, price ceiling, budget finder, hold or rotate, history cases, fixed-question analyst, reports |
 | Infrastructure | 40 projects in five states, with stage, status, caution, date and sources |
 | Prices | 11 reported government prices (none yet for Andhra Pradesh or Tamil Nadu), unit and price converter |
 | Score | 8 weighted factors, evidence coverage, legal veto |
@@ -41,7 +42,9 @@ Your own copy also gets the street and satellite basemaps. The preview hosted on
 - ORR and highway lines are simplified and can be off by a kilometre or more on curves.
 - The RRR and Ratan Tata Road lines join named towns. They are not alignments.
 - Locality points are post offices, so some villages are missing or misplaced.
-- Score weights are untested.
+- Score weights are untested, in both the main score and Alpha Radar. No backtest is possible without registered sale prices.
+- Alpha Radar uses government values for 31 places near Hyderabad only. It has no satellite, sales-count or live news data.
+- GO 111 is flagged by mandal and by distance to the two lakes, not by the official village list.
 - Not built: survey parcels, zoning, FTL and flood layers, metro distances, satellite change detection, document reading, accounts, news, auctions feed, Indian languages.
 
 ## Keeping it current
@@ -54,6 +57,9 @@ Edit `js/content.js`. Every project, price, portal and answer carries its source
 index.html  css/  js/        the app
   js/geo.js finance.js score.js   tested calculation modules
   js/content.js                   sourced records
+  js/radar.js                     tested Alpha Radar engine
+  js/radar-data.js                its evidence: government values, history, dates
+  js/radar-ui.js                  its pages
   js/store.js                     saved land and downloads
 data/                        map layers and localities
 db/schema.sql                PostGIS schema for the later server version

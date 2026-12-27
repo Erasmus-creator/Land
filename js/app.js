@@ -1,6 +1,6 @@
 import * as G from './geo.js'; import * as F from './finance.js'; import * as K from './score.js'; import * as T from './content.js';
 import { state, live, put, remove, save, connect, download } from './store.js';
-import { initMap } from './map.js'; import { reportHTML } from './report.js';
+import { initMap } from './map.js'; import { reportHTML } from './report.js'; import { initRadar } from './radar-ui.js';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const inr = n => n === null || !isFinite(n) ? '–' : (n < 0 ? '−' : '') + '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN');
 const short = n => { const a = Math.abs(n), s = n < 0 ? '−₹' : '₹'; return a >= 1e7 ? s + (a / 1e7).toFixed(2) + ' crore' : a >= 1e5 ? s + (a / 1e5).toFixed(2) + ' lakh' : inr(n); };
@@ -17,7 +17,7 @@ const place = pt => { // district by outline, or the closest outline within 6 km
   for (const f of F) for (const r of f.geometry.coordinates.flat(f.geometry.type === 'Polygon' ? 0 : 1)) for (const c of r) if (Math.abs(c[1] - pt[0]) < .06 && Math.abs(c[0] - pt[1]) < .07) { const k = G.haversine(pt, [c[1], c[0]]) / 1000; if (k < b.km) b = { km: k, p: f.properties }; }
   return b.p;
 };
-let map, sel = null, mine = null;
+let map, radar, sel = null, mine = null;
 
 // ---------- intelligence for one point
 const cache = new Map();
@@ -34,6 +34,7 @@ const all = () => [...T.LOCATIONS, ...live()], byId = id => all().find(x => x.id
 function panel() {
   const el = $('#panel');
   if (!sel) {
+    if (radar?.on()) { el.innerHTML = radar.legend(); return; }
     if (!ST()) {
       el.innerHTML = `<div><h2 style="font-size:26px">Choose a state</h2><p class="muted small" style="margin-top:6px">Each state has its own land law, portals, charges and projects.</p></div><div class="states">${Object.entries(T.STATES).map(([k, v]) => `<button data-act="state" data-v="${k}"><b>${v.name}</b><span class="small muted">${T.LOCATIONS.filter(l => l.st === k).length} locations · ${T.PROJECTS.filter(p => p.st.includes(k)).length} projects</span></button>`).join('')}</div><p class="small muted">Or search a village, or click any spot on the map.</p>`; return;
     }
@@ -49,6 +50,7 @@ function panel() {
   ${a ? `<div><p class="big">${G.convert(a, 'sqm', 'acre').toFixed(2)} <span style="font-size:20px">acres</span></p><p class="small muted">${Math.round(G.convert(a, 'sqm', 'sqyd')).toLocaleString('en-IN')} sq yd · ${['AP', 'TN'].includes(i.st) ? G.convert(a, 'sqm', 'cent').toFixed(1) + ' cents' : G.convert(a, 'sqm', 'gunta').toFixed(1) + ' guntas'} · perimeter ${Math.round(G.pathLength([...p.poly, p.poly[0]])).toLocaleString('en-IN')} m. Your drawing, not a survey.</p></div>` : ''}
   <div class="row">${p.preset || !saved ? `<button class="pri" data-act="savesel">Save to My land</button>` : `<a href="#land" data-act="openland" data-v="${p.id}"><button class="pri" tabindex="-1">Open due diligence</button></a>`}<button data-act="cmp" data-v="${p.id}" ${p.preset || saved ? '' : 'disabled title="Save it first"'}>${state.compare.includes(p.id) ? 'Remove from compare' : 'Compare'}</button><button data-act="share">Copy link</button></div>
   ${i.covered ? `<div><p class="verdict ${s.tone}">${s.verdict}</p><p class="small muted">Evidence covers ${Math.round(s.completeness)}% of the score${s.total !== null ? `; the covered part averages ${s.total.toFixed(1)} of 100` : ''}.</p></div>
+  ${radar ? radar.line(p) : ''}
   <div><h3>Straight-line distances</h3><dl class="kv" style="margin-top:8px">${i.connect.parts.map(x => `<dt>${x.label}${x.name && x.name !== 'ORR' ? ` (${esc(x.name)})` : ''}</dt><dd>${km(x.km)}</dd>`).join('')}</dl><p class="small muted" style="margin-top:6px">Road travel will be longer.${i.d.ring ? '' : ' Main roads here come from a coarse world map, and some are missing.'} <a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Route in Google Maps</a></p></div>
   <div><h3>Projects within 30 km</h3>${i.infra.hits.length ? i.infra.hits.map(h => `<p style="margin-top:10px">${esc(h.pr.name)}<br><span class="small muted">${stageName(h.pr.stage)} · ${km(h.km)} to ${h.pr.approx ? 'the nearest town on it' : 'nearest named point'}</span></p>`).join('') : '<p class="muted small">None in the database.</p>'}</div>` : '<p class="note small">Distances and projects cover Telangana, Andhra Pradesh, Karnataka, Tamil Nadu and Maharashtra only.</p>'}
   ${prices.length ? `<div><h3>Auction prices within 8 km</h3>${prices.map(x => `<p class="small" style="margin-top:8px"><b>${x.said}</b><br>${esc(x.place)}, ${day(x.date)}</p>`).join('')}</div>` : ''}`;
@@ -61,6 +63,7 @@ const newSite = (name, lat, lng, extra = {}) => ({ id: 's' + Date.now().toString
 const num = (id, label, v, extra = '') => `<label for="${id}">${label}<input id="${id}" type="number" inputmode="decimal" step="any" value="${esc(v)}" ${extra}></label>`;
 const head = (t, d) => `<div class="head"><h2>${t}</h2><p class="muted">${d}</p></div>`;
 const PAGES = {
+  radar: () => radar.page(),
   compare() {
     const ids = state.compare.filter(byId), pick = ids.length ? ids : defaults(), P = pick.map(byId), I = P.map(intel);
     const row = (l, f) => `<tr><th class="name" scope="row">${l}</th>${P.map((p, n) => `<td>${f(p, I[n])}</td>`).join('')}</tr>`;
@@ -132,7 +135,7 @@ const PAGES = {
     <div class="sec"><h3>Not in this version</h3><p>Survey parcels, master plan zones, lake FTL lines, flood maps, metro station distances, satellite change detection, document reading, news feeds, a full list of state highways, and languages other than English. No open source with clear reuse terms was found or tested for the official layers, so they are left out and not approximated.</p></div>`;
   }
 };
-const NAV = [['map', 'Map'], ['compare', 'Compare'], ['infrastructure', 'Infrastructure'], ['prices', 'Prices'], ['calculators', 'Calculators'], ['land', 'My land'], ['law', 'Law guide'], ['portals', 'Portals'], ['method', 'Method and data']];
+const NAV = [['map', 'Map'], ['radar', 'Alpha Radar'], ['compare', 'Compare'], ['infrastructure', 'Infrastructure'], ['prices', 'Prices'], ['calculators', 'Calculators'], ['land', 'My land'], ['law', 'Law guide'], ['portals', 'Portals'], ['method', 'Method and data']];
 let cur = '';
 function route() {
   const h = location.hash.slice(1), at = G.decodeView(h), v = !h || at || !PAGES[h] ? 'map' : h; cur = v;
@@ -142,7 +145,7 @@ function route() {
   $('#st').value = ST(); if (v === 'map') { map.show(); if (at) select({ id: 'x', name: 'Shared location', lat: at.lat, lng: at.lng, zoom: at.z }); else panel(); } else { $('#view').innerHTML = PAGES[v](); $('#view').scrollTop = 0; after(v); }
 }
 function redraw() { const y = $('#view').scrollTop, id = document.activeElement?.id; if (cur === 'map') { panel(); map.mine(live()); } else { $('#view').innerHTML = PAGES[cur](); after(cur); $('#view').scrollTop = y; if (id) document.getElementById(id)?.focus({ preventScroll: true }); } }
-function after(v) { if (v === 'calculators') calc(); if (v === 'prices') conv(); if (v === 'law') { buy(); lawList(''); } }
+function after(v) { if (v === 'radar') radar.after(); if (v === 'calculators') calc(); if (v === 'prices') conv(); if (v === 'law') { buy(); lawList(''); } }
 
 // ---------- calculators
 function chart(el, series, years) {
@@ -216,10 +219,11 @@ const ACT = {
   delcase(v) { const s = cur1(); s.cases.splice(+v, 1); put(s); redraw(); },
   csvcmp() { const ids = state.compare.filter(byId), P = (ids.length ? ids : defaults()).map(byId), I = P.map(intel); dl('comparison.csv', G.toCSV([['', ...P.map(p => p.name)], ['Research class', ...I.map(i => i.score.verdict)], ['State', ...I.map(i => i.st ? T.STATES[i.st].name : '')], ['Covered score', ...I.map(i => i.score.total?.toFixed(1) ?? '')], ['Evidence covered %', ...I.map(i => Math.round(i.score.completeness))], ...K.FACTORS.map(([k, l]) => [l, ...I.map(i => i.values[k] ?? '')]), ...[['orr', 'Hyderabad ORR km'], ['city', 'Nearest large city km'], ['nh', 'Main road km'], ['rail', 'Railway station km'], ['airport', 'Airport km']].map(([k, l]) => [l, ...I.map(i => i.covered && (k !== 'orr' || i.d.ring) ? i.d[k].km?.toFixed(1) ?? '' : '')])]), 'text/csv'); }
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-act]'), h = e.target.closest('[data-hit]'); if (h) pickHit(+h.dataset.hit); else if (b && !b.disabled) ACT[b.dataset.act](b.dataset.v, b); if (!e.target.closest('#find')) $('#hits').hidden = true; });
-document.addEventListener('input', e => { const t = e.target, d = t.dataset; if (d.calc) calc(); else if ('conv' in d) conv(); else if (t.id === 'lawq') lawList(t.value); });
+document.addEventListener('click', e => { if (e.target.closest('a[href="#radar"]:not([data-act])')) radar.home(); if (e.target.closest('a[data-act=rtab]')) e.preventDefault(); const b = e.target.closest('[data-act]'), h = e.target.closest('[data-hit]'); if (h) pickHit(+h.dataset.hit); else if (b && !b.disabled) ACT[b.dataset.act](b.dataset.v, b); if (!e.target.closest('#find')) $('#hits').hidden = true; });
+document.addEventListener('input', e => { const t = e.target, d = t.dataset; if (radar?.input(t)) return; if (d.calc) calc(); else if ('conv' in d) conv(); else if (t.id === 'lawq') lawList(t.value); });
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset, s = cur1();
+  if (radar?.change(t)) return;
   if (d.rate) { const v = t.value === '' ? '' : Math.max(0, Math.min(100, +t.value)), p = byId(d.id); if (p.preset) { (state.ratings[p.id] ||= {})[d.rate] = v; save(); } else { (p.ratings ||= {})[d.rate] = v; put(p); } redraw(); }
   else if (d.weight) { state.weights[d.weight] = Math.max(0, +t.value || 0); save(); redraw(); }
   else if (d.field && s) { if (d.field === 'name') s.name = t.value.trim() || s.name; else s.fields[d.field] = t.value; put(s); map.mine(live()); if (['extent', 'unit', 'name'].includes(d.field)) redraw(); }
@@ -227,9 +231,9 @@ document.addEventListener('change', e => {
   else if (t.id === 'st') setState(t.value); else if (t.id === 'duty-st') { delete state.calc.duty.area; save(); redraw(); }
   else if (t.id === 'pf') { state.calc.infra = t.value; save(); redraw(); } else if (t.id === 'addcmp' && t.value) ACT.cmp(t.value); else if (t.id === 'pickland') { mine = t.value; redraw(); } else if (['who', 'what', 'buyst'].includes(t.id)) buy();
 });
-document.addEventListener('submit', e => { if (e.target.id === 'cform') e.preventDefault(); if (e.target.id === 'casef') { e.preventDefault(); const s = cur1(), g = k => $('#k-' + k).value.trim(); (s.cases ||= []).push({ court: g('court'), no: g('no'), status: g('status') || 'Status not recorded', next: g('next'), link: g('link') }); put(s); redraw(); toast('Case added. Set the court check if it concerns this land.'); } });
+document.addEventListener('submit', e => { if (radar?.submit(e)) return; if (e.target.id === 'cform') e.preventDefault(); if (e.target.id === 'casef') { e.preventDefault(); const s = cur1(), g = k => $('#k-' + k).value.trim(); (s.cases ||= []).push({ court: g('court'), no: g('no'), status: g('status') || 'Status not recorded', next: g('next'), link: g('link') }); put(s); redraw(); toast('Case added. Set the court check if it concerns this land.'); } });
 
-function setState(v) { state.st = v; if (state.calc.infra) state.calc.infra = ''; delete state.calc.duty; if (state.calc.returns) delete state.calc.returns.duty; save(); sel = null; map.highlight(null); map.view(v ? T.STATES[v].view : [15.4, 77.6, 6]); if (cur === 'map') route(); else { $('#st').value = v; redraw(); } }
+function setState(v) { state.st = v; radar.stateChanged(); if (state.calc.infra) state.calc.infra = ''; delete state.calc.duty; if (state.calc.returns) delete state.calc.returns.duty; save(); sel = null; map.highlight(null); map.clearRings(); map.view(v ? T.STATES[v].view : [15.4, 77.6, 6]); if (radar.on()) radar.paint(true); if (cur === 'map') route(); else { $('#st').value = v; redraw(); } }
 
 // ---------- start
 const J = async f => { const r = await fetch('data/' + f); if (!r.ok) throw new Error(f); return r; };
@@ -238,10 +242,13 @@ try {
   Object.assign(geo, { districts: d, states: st, roads: r, rail: ra, stations: s, airports: air });
   $('#st').innerHTML = '<option value="">All five states</option>' + Object.entries(T.STATES).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
   map = initMap({ geo, T, esc, onPick: (lat, lng) => select({ id: 'x', name: 'Selected point', lat, lng }, false), onSelect: id => select(byId(id), false), onDone: p => { select({ id: 'x', name: p.poly ? 'New boundary' : 'New pin', ...p }, false); }, toast });
+  geo.towns = (await (await J('towns.csv')).text()).trim().split('\n').slice(1).map(l => { const a = l.trim().split(','); return [a[0], +a[1], +a[2], +a[3]]; });
+  radar = initRadar({ G, F, K, T, geo, state, save, live, put, esc, inr, short, pct, km, day, srcs, kv, num, head, today, intel, place, byId, toast, dl, slug, redraw, panel, map: () => map, selected: () => sel, redrawTop() { redraw(); $('#view').scrollTop = 0; }, toMap() { sel = null; map.highlight(null); location.hash = 'map'; route(); map.size(); }, showPlace(p) { location.hash = 'map'; route(); select(p.id ? byId(p.id) || p : { id: 'x', ...p }); } }); Object.assign(ACT, radar.act);
   map.mine(live()); if (ST()) map.view(T.STATES[ST()].view); addEventListener('hashchange', route); route();
   connect(() => { map.mine(live()); redraw(); route(); });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (cur === 'calculators') calc(); }, 150); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (cur === 'calculators') calc(); if (cur === 'radar') radar.after(); }, 150); });
   const csv = await (await J('localities.csv')).text();
   geo.places = csv.trim().split('\n').slice(1).map(l => { const m = l.trim().match(/^("(?:[^"]|"")*"|[^,]*),("(?:[^"]|"")*"|[^,]*),([^,]*),([^,]*),([^,]*),([^,]*)$/); const u = x => x[0] === '"' ? x.slice(1, -1).replace(/""/g, '"') : x; return m && { name: u(m[1]), district: u(m[2]), state: m[3], pin: m[4], lat: +m[5], lng: +m[6] }; }).filter(Boolean);
+  if (radar.on()) { radar.paint(); if (cur === 'map' && !sel) panel(); } if (cur === 'radar') redraw();
   if (document.activeElement === $('#q')) search($('#q').value);
 } catch (e) { console.error(e); $('#panel').innerHTML = '<p class="note">Map data did not load. If you opened the file directly, run it through a web server: <b>npm start</b>.</p>'; }
