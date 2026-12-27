@@ -20,7 +20,5 @@ export const EVENTS = [ // near-term dates worth watching. Third-party reports, 
   { date: '2026-12-30', pr: 'rrr-n', st: ['TG'], text: 'Bid deadline listed for the two northern Regional Ring Road packages, ₹4,135.60 crore and ₹3,727.32 crore', src: NT },
   { date: '2027-01-15', pr: 'ap-orr', st: ['AP'], text: 'Bids due for the two Amaravati Outer Ring Road packages, to be opened on 18 January', src: NT }];
 export const CONFLICTS = { 'rrr-n': { text: 'Sources disagree on the tender. A property developer’s page says fresh tenders were still awaited in November 2026. A tender tracker lists two live packages with bids due 30 December 2026. Check etenders.gov.in.', src: [S('VMR status page', 'https://vmr.in/blogs/regional-ring-road-hyderabad', 'Developer'), NT] } };
-// EOX Sentinel-2 cloudless yearly mosaics. 2016 is CC BY 4.0; 2018 onward is CC BY-NC-SA 4.0, for non-commercial use only.
-export const YEARS = [2016, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
-export const tiles = y => `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless${y === 2016 ? '' : '-' + y}_3857/default/g/{z}/{y}/{x}.jpg`;
-export const credit = y => `<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless ${y}</a> by EOX, modified Copernicus Sentinel data, ${y === 2016 ? 'CC BY 4.0' : 'CC BY-NC-SA 4.0'}`;
+// EOX Sentinel-2 cloudless 2016, CC BY 4.0. Later editions are for non-commercial use only and are not used.
+export const BASE16 = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg', CREDIT16 = '<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless 2016</a> by EOX, modified Copernicus Sentinel data, CC BY 4.0';

@@ -14,7 +14,7 @@ def hav(a,b):
     p=math.radians; dy=p(b[1]-a[1]);dx=p(b[0]-a[0])
     h=math.sin(dy/2)**2+math.cos(p(a[1]))*math.cos(p(b[1]))*math.sin(dx/2)**2
     return 12742*math.asin(math.sqrt(h))
-FIVE=['Telangana','Andhra Pradesh','Karnataka','Tamil Nadu','Maharashtra']
+FIVE=['Telangana','Andhra Pradesh','Karnataka','Tamil Nadu','Maharashtra','Kerala','Puducherry'] # every covered state; the name is historical
 v=json.load(open(f'{S}/v.json'))
 dist=[]; states=[]; polys={}
 for s,o in v.items():
@@ -78,7 +78,7 @@ for f in json.load(open(f'{S}/st.json'))['features']:
 seen=set(); stn=[x for x in stn if not (x[1] in seen or seen.add(x[1]))]
 dump('stations.json',stn)
 air=[[a['name'].replace(' International Airport','').replace(' Airport','').strip(),a['iata_code'],round(float(a['latitude_deg']),4),round(float(a['longitude_deg']),4)] for a in csv.DictReader(open(f'{S}/oa.csv')) if a['iso_country']=='IN' and a['scheduled_service']=='yes' and a['iata_code'] and pt.contains(Point(float(a['longitude_deg']),float(a['latitude_deg'])))]
-NAMES={'BOM':'Mumbai','NAG':'Nagpur','HYD':'Hyderabad','BLR':'Bengaluru','MYQ':'Mysuru','VTZ':'Visakhapatnam, Bhogapuram','TCR':'Thoothukudi','IXU':'Chhatrapati Sambhajinagar','RJA':'Rajamahendravaram','LTU':'Latur'}
+NAMES={'COK':'Kochi','TRV':'Thiruvananthapuram','CCJ':'Kozhikode','CNN':'Kannur','PNY':'Puducherry','BOM':'Mumbai','NAG':'Nagpur','HYD':'Hyderabad','BLR':'Bengaluru','MYQ':'Mysuru','VTZ':'Visakhapatnam, Bhogapuram','TCR':'Thoothukudi','IXU':'Chhatrapati Sambhajinagar','RJA':'Rajamahendravaram','LTU':'Latur'}
 air=[[NAMES.get(a[1],a[0]),*a[1:]] for a in air]; dump('airports.json',air); print('airports',len(air)); print('stations',len(stn))
 # ---- localities (India Post offices), outliers removed
 codes={'TELANGANA':('TG','Telangana'),'ANDHRA PRADESH':('AP','Andhra Pradesh'),'KARNATAKA':('KA','Karnataka'),'TAMIL NADU':('TN','Tamil Nadu'),'KERALA':('KL','Kerala'),'PUDUCHERRY':('PY','Puducherry'),'MAHARASHTRA':('MH','Maharashtra')}

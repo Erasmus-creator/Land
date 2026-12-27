@@ -1,0 +1,9 @@
+[
+ {"date":"2026-12-27","kind":"Licences","what":"Two open questions on map data settled","before":"Railway stations and post offices: licence not known","after":"Stations are CC0. Post offices are under the Government Open Data License, India","why":"The project page and data.gov.in listings state it","status":"Checked"},
+ {"date":"2026-12-27","kind":"Projects","what":"Ten projects added for Kerala and Puducherry","before":"Not covered","after":"Vizhinjam port, Thiruvananthapuram ring road, Palakkad smart city, Kochi Metro, NH-66, Sabarimala airport, Puducherry airport, Sedarapet estate, NH-332A and the Karaikal railway","why":"New coverage","status":"Checked against the sources on each project"},
+ {"date":"2026-12-27","kind":"Places","what":"22 research places added","before":"109","after":"131","why":"16 in Kerala, 6 in Puducherry","status":"Positions from India Post, GeoNames and railway data"},
+ {"date":"2026-12-27","kind":"Law","what":"Four law answers added","before":"25","after":"29","why":"Farm land and paddy land in Kerala, farm land in Puducherry, and duty in both","status":"Guides and official pages. Have a local lawyer confirm them"},
+ {"date":"2026-12-27","kind":"Satellite","what":"Pictures with a non-commercial licence removed","before":"EOX yearly blends, 2018 to 2025","after":"Dated Landsat and Sentinel-2 pictures, free for any use","why":"Licence","status":"Licences checked"},
+ {"date":"2026-12-27","kind":"Scores","what":"Connectivity tested against later building growth","before":"Never tested","after":"Weak link, 2017 to 2024. No weight was changed","why":"Honest testing","status":"See Historical lab"},
+ {"date":"2026-12-26","kind":"Prices","what":"Bachupally auction result added","before":"No November result","after":"Average ₹49,737 a sq yd","why":"New result published","status":"Two sources disagree on how many plots sold"}
+]

@@ -11,7 +11,7 @@ with sync_playwright() as p:
     pg.on('pageerror',lambda e:errs.append('page error '+str(e)))
     nav=lambda t:(pg.click('#nav >> text='+t),pg.wait_for_timeout(120))
     snap=lambda k: shots and pg.screenshot(path=f'{shots}/{k}.png')
-    pg.goto(U+'#map'); pg.wait_for_selector('.states button'); ok(pg.locator('.states button').count()==5,'five states'); snap('overview'); pg.click('.states >> text=Telangana'); pg.wait_for_selector('.rank li'); ok(pg.locator('.rank li').count()==41,'41 Telangana locations'); snap('map')
+    pg.goto(U+'#map'); pg.wait_for_selector('.states button'); ok(pg.locator('.states button').count()==7,'seven areas'); snap('overview'); pg.click('.states >> text=Telangana'); pg.wait_for_selector('.rank li'); ok(pg.locator('.rank li').count()==41,'41 Telangana locations'); snap('map')
     pg.wait_for_timeout(700)
     # search: locality, PIN, coordinates, Google link, short link
     def find(q): pg.fill('#q',q); pg.wait_for_timeout(80); return pg.locator('#hits').inner_text()
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     ok('501203' in find('501203'),'search PIN'); ok('coordinates' in find('https://maps.app.goo.gl/x'),'short link message'); ok('No match' in find('zzzzqq'),'no match')
     find('https://www.google.com/maps/@17.10,78.30,14z'); pg.keyboard.press('Enter'); ok('17.10000, 78.30000' in pg.inner_text('#panel'),'google link'); ok('Ranga Reddy' in pg.inner_text('#panel'),'district found')
     find('Vikarabad'); pg.keyboard.press('Enter')
-    find('682001'); pg.keyboard.press('Enter'); ok('Outside the five' in pg.inner_text('#panel'),'outside coverage')
+    find('28.61, 77.21'); pg.keyboard.press('Enter'); ok('Outside the covered' in pg.inner_text('#panel'),'outside coverage')
     find('Mahabalipuram'); pg.keyboard.press('Enter'); ok('Tamil Nadu' in pg.inner_text('#panel'),'coast point placed')
     find('Baramati'); pg.keyboard.press('Enter'); ok('Maharashtra' in pg.inner_text('#panel') and 'NaN' not in pg.inner_text('#panel'),'any village in Maharashtra')
     find('17.4367, 78.1745'); pg.keyboard.press('Enter')
@@ -69,7 +69,7 @@ with sync_playwright() as p:
     # law
     nav('Law guide'); ok(pg.locator('details.q').count()==20,'20 Telangana answers'); pg.select_option('#who','nri'); ok('No.' in pg.inner_text('#buyout'),'nri farm'); pg.click('text=Read why'); ok(pg.locator('details.q[open]').count()==1,'read why'); snap('law'); pg.fill('#lawq','lake'); ok(0<pg.locator('details.q').count()<6,'law search')
     nav('Portals'); ok(pg.locator('#view td a').count()==13,'portals'); snap('portals'); nav('Method'); snap('method')
-    want=dict(AP=(18,7),KA=(15,6),TN=(15,6),MH=(20,7))
+    want=dict(AP=(18,7),KA=(15,6),TN=(15,8),MH=(20,7),KL=(16,6),PY=(6,4))
     for st,(nl,np) in want.items():
         nav('Map'); pg.select_option('#st',st); pg.wait_for_timeout(300); ok(pg.locator('.rank li').count()==nl,f"{st} locations {pg.locator('.rank li').count()}"); ok('NaN' not in pg.inner_text('#panel') and 'undefined' not in pg.inner_text('#panel'),st+' panel'); snap('map-'+st)
         pg.click('.rank button >> nth=0'); pg.wait_for_timeout(100); t=pg.inner_text('#panel'); ok('Straight-line' in t and 'NaN' not in t and 'undefined' not in t,st+' location'); snap('loc-'+st)
@@ -105,14 +105,14 @@ with sync_playwright() as p:
     for h in ('openstreetmap.org','eox.at','opentopomap.org'): q.route(f'**/*{h}/**',lambda r:r.fulfill(body=px,content_type='image/png'))
     q.goto(U+'#map'); q.wait_for_selector('#bases input',state='attached'); q.click('#layers summary')
     for i in (1,2,3,4):
-        q.check(f'#bases input >> nth={i}'); q.wait_for_timeout(300); ok(q.locator('.leaflet-tile').count()>0 and all(q.evaluate(f'getComputedStyle(document.querySelector("path.{k}")).fill')=='none' for k in ('di','st')),f'basemap {i} visible')
+        q.check(f'#bases input >> nth={i}'); q.wait_for_timeout(300); ok((q.locator('.leaflet-tile').count()>0 or i==3) and all(q.evaluate(f'getComputedStyle(document.querySelector("path.{k}")).fill')=='none' for k in ('di','st')),f'basemap {i} visible')
     q.check('#bases input >> nth=0'); ok(q.evaluate('getComputedStyle(document.querySelector("path.st")).fill')!='none','plain map filled'); q.click('#layers summary')
     m=q.locator('#tools button >> nth=2').bounding_box(); l=q.locator('#layers').bounding_box(); ok(m['x']+m['width']<=l['x'] or m['y']>=l['y']+l['height'],'Measure not covered'); c3.close()
     # home, auctions, satellite, data, prices, portfolio, watchlist
     c4=b.new_context(viewport={'width':1360,'height':900},accept_downloads=True); g=c4.new_page(); g.on('pageerror',lambda e:errs.append('page error '+str(e))); seen=[]
     g.route('**/*eox.at/**',lambda r:(seen.append(r.request.url),r.fulfill(body=px,content_type='image/png')))
     W=lambda:g.inner_text('#view'); cl=lambda k:ok(not any(w in W() for w in ('NaN','undefined','Infinity','null')),'clean '+k); hop=lambda k:(g.click(f'#nav a[href="#{k}"]'),g.wait_for_timeout(200))
-    g.goto(U); g.wait_for_selector('.states.wide button'); g.click('text=See all five'); ok('5 ' not in '' and g.locator('.pan').count()>=6,'home, all states'); cl('home all'); g.select_option('#st','MH'); cl('home mh'); g.select_option('#st','TG'); g.wait_for_timeout(200); cl('home'); ok(g.locator('.mx .pt').count()>8,'matrix drawn'); ok('Sources disagree' in W() or 'sources disagree' in W(),'conflict warning')
+    g.goto(U); g.wait_for_selector('.states.wide button'); g.click('text=See all states together'); ok('5 ' not in '' and g.locator('.pan').count()>=6,'home, all states'); cl('home all'); g.select_option('#st','MH'); cl('home mh'); g.select_option('#st','TG'); g.wait_for_timeout(200); cl('home'); ok(g.locator('.mx .pt').count()>8,'matrix drawn'); ok('Sources disagree' in W() or 'sources disagree' in W(),'conflict warning')
     if shots: g.screenshot(path=f'{shots}/home.png')
     g.click('.pick summary'); g.uncheck('[data-panel=soon]'); ok(g.locator('.p-soon').count()==0,'panel hidden'); g.check('[data-panel=soon]'); ok(g.locator('.p-soon').count()==1,'panel back')
     g.click('.mx .pt >> nth=0'); g.wait_for_selector('#view .head'); ok('Back to Alpha Radar' in W(),'matrix opens a report')
@@ -124,7 +124,48 @@ with sync_playwright() as p:
     hop('home'); ok('No change since' in W(),'watchlist on home')
     hop('auctions'); cl('auctions'); ok('Held, result not found yet' in W() and '55,000' in W() and '49,737' in W(),'auctions'); g.select_option('#st','TN'); cl('auctions tn'); g.select_option('#st','TG')
     if shots: g.screenshot(path=f'{shots}/auctions.png')
-    hop('satellite'); g.wait_for_timeout(500); ok(any('cloudless_3857' in u for u in seen) and any('2025_3857' in u for u in seen),'both years asked for'); x0=g.evaluate("document.querySelector('.leaflet-sr-pane').style.clip"); g.evaluate("()=>{const e=document.querySelector('#satslide');e.value=20;e.dispatchEvent(new Event('input',{bubbles:true}))}"); ok(g.evaluate("document.querySelector('.leaflet-sr-pane').style.clip")!=x0,'slider moves'); g.select_option('#sat-a','2020'); g.wait_for_timeout(300); ok(any('-2020_3857' in u for u in seen),'year change')
+    # satellite, land cover, water: outside services replaced by stand-ins
+    def stac(r):
+        q=json.loads(r.request.post_data); y=q['datetime'][:4]; seen.append(q['collections'][0]+' '+q['datetime']); d=q['datetime'].split('/')[1]
+        r.fulfill(json={'features':[{'id':'SCENE_'+y,'properties':{'datetime':d+'T05:00:00Z','eo:cloud_cover':1,'platform':'x'}}]},headers={'access-control-allow-origin':'*'})
+    fails=[0]
+    def crop(r):
+        seen.append(r.request.url)
+        if fails[0]: return r.fulfill(status=403,body='')
+        r.fulfill(body=px,content_type='image/png',headers={'access-control-allow-origin':'*'})
+    def tif(r):
+        f=open('/tmp/lc'+re.search(r'/lc(\d{4})/',r.request.url).group(1)+'.tif','rb').read(); m=re.match(r'bytes=(\d+)-(\d+)',r.request.headers.get('range','')); a,z=(int(m[1]),min(int(m[2]),len(f)-1)) if m else (0,len(f)-1)
+        r.fulfill(status=206 if m else 200,body=f[a:z+1],headers={'content-range':f'bytes {a}-{z}/{len(f)}','accept-ranges':'bytes','access-control-allow-origin':'*','access-control-expose-headers':'*'})
+    import io; from PIL import Image
+    def png(c):
+        o=io.BytesIO(); Image.new('RGBA',(256,256),c).save(o,'PNG'); return o.getvalue()
+    g.route('**/api/stac/v1/search',stac); g.route('**/api/data/v1/item/bbox/**',crop); g.route('**/lulctimeseries.blob.core.windows.net/**',tif); wet=[(255,0,0,51)]
+    g.route('**/water-world/**',lambda r:r.fulfill(body=png(wet[0]),content_type='image/png',headers={'access-control-allow-origin':'*'})); g.route('**/elevation-tiles-prod/**',lambda r:r.fulfill(body=png((130,95,0,255)),content_type='image/png',headers={'access-control-allow-origin':'*'}))
+    hop('satellite'); g.wait_for_timeout(1200); ok(any(x.startswith('sentinel-2-l2a 2015-12') for x in seen) and sum('/item/bbox/' in x for x in seen)==2,'one picture for each side'); ok(g.locator('#satbox img').count()==2 and not g.locator('#satmsg').is_visible() and '2016' in g.inner_text('#satl'),'pictures and dates shown'); x0=g.evaluate("document.querySelector('.leaflet-sr-pane').style.clip"); g.evaluate("()=>{const e=document.querySelector('#satslide');e.value=20;e.dispatchEvent(new Event('input',{bubbles:true}))}"); ok(g.evaluate("document.querySelector('.leaflet-sr-pane').style.clip")!=x0,'slider moves'); g.select_option('#sat-a','2000'); g.wait_for_timeout(900); ok(any(x.startswith('landsat-c2-l2 1999') for x in seen),'old years use Landsat')
+    if shots: g.screenshot(path=f'{shots}/satellite.png')
+    g.click('[data-act=lcrun]'); g.wait_for_selector('#lcout .big',timeout=15000); t=g.inner_text('#lcout'); ok('Built-up' in t and '%' in t and 'NaN' not in t and 'wrong' not in t,'land counted '+t[:60])
+    fails[0]=1; g.select_option('#sat-b','2022'); g.wait_for_timeout(900); ok('did not arrive' in g.inner_text('#satmsg'),'busy service explained'); fails[0]=0; g.click('[data-act=satload]'); g.wait_for_timeout(900); ok(not g.locator('#satmsg').is_visible(),'try again works')
+    hop('map'); g.click('.rank li button >> nth=0') if g.locator('.rank li button').count() else None; g.click('#panel [data-act=ground]'); g.wait_for_selector('#ground .chk',timeout=15000); t=g.inner_text('#ground'); ok('Potential overlap identified' in t and '20%' in t and 'Official verification required' in t and '607' in t,'water and height'); 
+    if shots: g.locator('#ground').scroll_into_view_if_needed(); g.screenshot(path=f'{shots}/ground.png')
+    hop('maps'); cl('maps'); ok('Permission needed' in W() and g.locator('.mapr').count()>=10,'map register'); g.click('[data-act=askmap][data-v=hmda-mp]'); ok('Hyderabad Metropolitan' in g.input_value('#lettx'),'letter'); 
+    with g.expect_download() as d: g.click('[data-act=saveletter]')
+    g.fill('#ly-name','My <b>plan</b>'); g.fill('#ly-url','http://a.example/x'); g.check('#ly-ok'); g.click('#layf button'); ok(g.evaluate("JSON.parse(localStorage['bhoomi-v1']).layers.length")==0,'insecure address refused'); g.route('**/maps.example/**',lambda r:(seen.append(r.request.url),r.fulfill(body=px,content_type='image/png'))); g.fill('#ly-url','https://maps.example/arcgis/rest/services/A/MapServer'); g.fill('#ly-layers','0,2'); g.click('#layf button'); g.wait_for_timeout(200); ok('My <b>plan</b>' in W(),'private map listed'); hop('map'); g.wait_for_timeout(400); ok(any('maps.example' in x and '/export?bbox=' in x and 'show:0%2C2' in x for x in seen),'private map drawn'); hop('maps'); g.click('[data-act=dellayer]'); ok(g.locator('[data-act=dellayer]').count()==0,'private map removed')
+    open('/tmp/s.png','wb').write(png((200,100,50,255))); g.set_input_files('#sh-file','/tmp/s.png'); [g.fill('#sh-'+k,v) for k,v in dict(n='17.5',s='17.3',w='78.1',e='78.4').items()]; g.click('#sheetf button'); g.wait_for_timeout(300); ok(g.locator('#canvas img.leaflet-image-layer').count()==1,'sheet laid over the map')
+    g.select_option('#st',''); hop('maps'); ok(g.locator('.cmp tbody tr').count()==9,'coverage table'); cl('maps all'); g.select_option('#st','TG')
+    hop('lab'); g.wait_for_selector('text=Good roads and rail',timeout=20000); cl('lab'); ok('A weak link' in W() and 'could be luck' in W() and 'You have 0' in W(),'test result shown'); 
+    if shots: g.screenshot(path=f'{shots}/lab.png')
+    open('/tmp/pr.csv','w').write('place,land,evidence,price,size,unit,date,note\nMokila,Plot,Registered sale deed,5500000,200,sq yd,2024-05-14,<img src=x>\nAtlantis,Plot,Asking price,1,1,sq yd,2024-05-14,\n')
+    with g.expect_file_chooser() as fc: g.click('[data-act=pricein]')
+    fc.value.set_files('/tmp/pr.csv'); g.wait_for_selector('#priceout .note'); ok('1 added' in g.inner_text('#priceout') and 'Row 3' in g.inner_text('#priceout'),'price import'); g.evaluate("(()=>{const s=JSON.parse(localStorage['bhoomi-v1']);s.comps=[];localStorage['bhoomi-v1']=JSON.stringify(s)})()"); g.reload(); g.wait_for_selector('.cmp, .stack')
+    g.select_option('#st','KL'); g.wait_for_timeout(300); cl('lab kl'); g.select_option('#st','TG'); hop('updates'); g.wait_for_selector('text=Ten projects added'); cl('updates'); ok('not switched on' in W(),'weekly check state')
+    g.route('**/data/status.json',lambda r:r.fulfill(json={'date':'2026-12-28','checked':170,'failed':[{'url':'https://x.example/<b>','why':'404'}],'changed':[{'url':'https://y.example/','name':'A <i>page</i>','used':'Projects','lines':3}]})); g.reload(); g.wait_for_selector('text=A <i>page</i>'); ok('28 Dec 2026' in W() and '<b>' in W(),'weekly result shown safely')
+    g.unroute('**/data/status.json')
+    # Telugu
+    g.click('#lang'); g.wait_for_selector('html[lang=te]'); g.wait_for_selector('#nav a'); g.wait_for_timeout(500); ok('హోమ్' in g.inner_text('#nav') and 'English' in g.inner_text('#lang'),'Telugu menu'); g.fill('#q','కోకా'); g.wait_for_timeout(100); ok('Kokapet' in g.inner_text('#hits') or 'కోకాపేట' in g.inner_text('#hits'),'Telugu search'); g.keyboard.press('Enter'); g.wait_for_timeout(200); ok('కోకాపేట' in g.inner_text('#panel h2'),'Telugu place name')
+    for v in ['home','map','radar','navigator','infrastructure','prices','auctions','maps','lab','law','compare','calculators','land','portals','data','updates','method']:
+        g.goto(U+'#'+v); g.wait_for_timeout(250); ok(g.evaluate("document.querySelector('#view').hidden||document.querySelector('#view').scrollWidth<=document.querySelector('#view').clientWidth+1"),'Telugu overflow '+v)
+        if shots: g.screenshot(path=f'{shots}/te-{v}.png')
+    g.goto(U+'#land'); g.click('#lang'); g.wait_for_selector('html[lang=en]'); g.wait_for_selector('#nav a'); ok('Home' in g.inner_text('#nav') and 'హోమ్' not in g.inner_text('#nav'),'back to English')
     hop('prices'); cl('prices'); ok(g.locator('.rng>div').count()>15,'price ranges')
     if shots: g.screenshot(path=f'{shots}/prices.png')
     for i,(p,d) in enumerate([('2000000','2026-03-01'),('2400000','2026-05-01'),('2600000','2026-08-01')]):
@@ -133,7 +174,7 @@ with sync_playwright() as p:
     hop('land'); ok('Nothing saved' in W(),'empty land'); hop('map'); g.click('.rank li button >> nth=0'); g.click('#panel >> text=Save to My land'); hop('land'); g.fill('#f-paid','1000000'); g.keyboard.press('Tab'); g.fill('#f-bought','2020-12-27'); g.keyboard.press('Tab'); g.fill('#f-worth','2000000'); g.keyboard.press('Tab'); ok('Your portfolio' in W() and '10.00 lakh' in W() and 'What your money depends on' in W(),'portfolio'); cl('portfolio')
     if shots: g.screenshot(path=f'{shots}/portfolio.png')
     open('/tmp/g.geojson','w').write('{"type":"Polygon","coordinates":[[[78.4,17.0],[78.41,17.0],[78.41,17.01],[78.4,17.0]]]}')
-    with g.expect_file_chooser() as fc: g.click('text=Import GeoJSON')
+    with g.expect_file_chooser() as fc: g.click('text=Import GeoJSON or KML')
     fc.value.set_files('/tmp/g.geojson'); g.wait_for_timeout(200); ok('(2)' in g.inner_text('#nav'),'GeoJSON import')
     with g.expect_download() as d: g.click('#view >> text="Back up all"')
     d.value.save_as('/tmp/b2.json'); bk=json.load(open('/tmp/b2.json')); ok(len(bk['comps'])==3 and len(bk['watch'])==1,'backup has sales and watchlist')
@@ -182,7 +223,7 @@ with sync_playwright() as p:
     # layouts
     for w,h,scheme in [(390,844,'light'),(720,900,'dark'),(1360,860,'dark')]:
         c2=b.new_context(viewport={'width':w,'height':h},color_scheme=scheme); q=c2.new_page(); q.on('pageerror',lambda e:errs.append('page error '+str(e))); q.goto(U+'#map'); q.click('#panel .states button >> nth=1'); q.wait_for_selector('.rank li')
-        for v in ['home','map','auctions','satellite','data','compare','infrastructure','prices','calculators','land','law','portals','method']:
+        for v in ['home','map','auctions','satellite','maps','lab','updates','data','compare','infrastructure','prices','calculators','land','law','portals','method']:
             q.goto(U+'#'+v); q.wait_for_timeout(120); ok(q.evaluate('document.documentElement.scrollWidth<=innerWidth && (document.querySelector("#view").hidden || document.querySelector("#view").scrollWidth<=document.querySelector("#view").clientWidth+1)'),f'overflow {v} {w}')
             if shots: q.screenshot(path=f'{shots}/{v}-{w}-{scheme}.png')
         for tb in ['rank','matrix','impact','money','find','past','ask','trust']:

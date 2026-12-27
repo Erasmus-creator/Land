@@ -19,15 +19,15 @@ test('missing data is left out, not scored as remote', () => {
 test('nearest airport is the right one', () => { for (const [n, a] of [['Devanahalli', 'Bengaluru'], ['Panvel', 'Navi Mumbai'], ['Sriperumbudur', 'Chennai'], ['Mangalagiri', 'Vijayawada'], ['Saswad', 'Pune'], ['Bhogapuram', 'Visakhapatnam, Bhogapuram']]) { const l = LOCATIONS.find(x => x.name === n); assert.equal(s.distances([l.lat, l.lng], GEO).airport.name, a); } });
 test('each location sits in its own state', () => {
   const F = J('districts.json').features, near = [];
-  for (const l of LOCATIONS) { const f = F.find(f => inGeometry([l.lat, l.lng], f.geometry)); if (!f) near.push(l.name); else assert.equal(stateCode(f.properties.state), l.st, l.name); }
+  for (const l of LOCATIONS) { const f = F.find(f => inGeometry([l.lat, l.lng], f.geometry)); if (!f) near.push(l.name); else if (!['Mahe', 'Yanam'].includes(l.name)) assert.equal(stateCode(f.properties.state), l.st, l.name); }
   assert.ok(near.length < 6, near.join());
 });
 test('content integrity', () => {
   const keys = new Set(CHECKLIST.map(c => c[0])); assert.equal(CHECKLIST.length, 20); s.ESSENTIAL.forEach(k => assert.ok(keys.has(k), k));
   const st = new Set(s.STAGES.map(x => x[0])); PROJECTS.forEach(p => { assert.ok(st.has(p.stage)); assert.ok(p.src.length && p.src.every(x => /^https:/.test(x.url))); });
   assert.equal(new Set(LOCATIONS.map(l => l.id)).size, LOCATIONS.length); assert.equal(new Set(PROJECTS.map(p => p.id)).size, PROJECTS.length);
-  for (const st of Object.keys(STATES)) { assert.ok(LOCATIONS.filter(l => l.st === st).length >= 15, st); assert.ok(PROJECTS.filter(p => p.st.includes(st)).length >= 5, st); assert.ok(PORTALS.filter(p => p.state === STATES[st].name).length >= 3, st); assert.ok(LAW.some(l => l.area === STATES[st].name), st); CHECKLIST.forEach(c => assert.ok(hint(c[0], st))); assert.match(LAW[canBuy('resident', 'farm', st)[2]].q, new RegExp(STATES[st].name)); }
-  for (const st of ['AP', 'KA', 'TN', 'MH']) CHECKLIST.forEach(c => assert.doesNotMatch(hint(c[0], st), /Bhu Bharati|HMDA|TG RERA|RRR/, st + c[0]));
+  for (const st of Object.keys(STATES)) { assert.ok(LOCATIONS.filter(l => l.st === st).length >= (st === 'PY' ? 6 : 15), st); assert.ok(PROJECTS.filter(p => p.st.includes(st)).length >= (st === 'PY' ? 4 : 5), st); assert.ok(PORTALS.filter(p => p.state === STATES[st].name).length >= 3, st); assert.ok(LAW.some(l => l.area === STATES[st].name), st); CHECKLIST.forEach(c => assert.ok(hint(c[0], st))); assert.match(LAW[canBuy('resident', 'farm', st)[2]].q, new RegExp(STATES[st].name)); }
+  for (const st of ['AP', 'KA', 'TN', 'MH', 'KL', 'PY']) CHECKLIST.forEach(c => assert.doesNotMatch(hint(c[0], st), /Bhu Bharati|HMDA|TG RERA|RRR/, st + c[0]));
   assert.equal(canBuy('resident', 'farm', 'MH')[0], 'bad'); PRICES.forEach(p => assert.ok(p.src.url && p.rate > 0)); PORTALS.forEach(p => assert.match(p.url, /^https?:/)); LAW.forEach(l => assert.ok(l.src.length && l.lawyer));
   assert.match(LAW[canBuy('nri', 'farm')[2]].q, /NRI/); assert.match(LAW[canBuy('resident', 'assigned')[2]].q, /assigned/); assert.match(LAW[canBuy('resident', 'listed')[2]].q, /prohibited/); assert.match(LAW[canBuy('resident', 'plot')[2]].q, /advance/);
 });

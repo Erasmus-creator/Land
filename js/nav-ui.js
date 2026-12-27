@@ -3,7 +3,7 @@ import * as N from './nav.js'; import * as D from './nav-data.js'; import * as R
 export function initNav(app) {
   const { desk, G, F, K, T, geo, state, save, live, ads, put, remove, newSite, esc, inr, short, pct, km, day, srcs, kv, num, head, today, intel, place, byId, toast, dl, slug, radar } = app, $ = s => document.querySelector(s), A = radar.api, { chip, sect, ul, guide } = A;
   const S = state.nav ||= {}; S.tab ||= 'goal'; S.f ||= {}; S.ask ||= {}; S.pick ||= []; S.saved ||= [];
-  const ST = () => T.STATES[state.st] ? state.st : '', stName = () => ST() ? T.STATES[ST()].name : 'All five states', BM = A.kept.BENCH, today0 = () => today();
+  const ST = () => T.STATES[state.st] ? state.st : '', stName = () => ST() ? T.STATES[ST()].name : 'All states', BM = A.kept.BENCH, today0 = () => today();
   const DEF = {
     goal: { capital: 2500000, reserve: 0, yearly: 0, loan: 0, loanRate: 9.5, loanYears: 10, tkind: 'amount', target: 10000000, treturn: 15, tmult: 4, years: 10, growth: 15, buy: 8, sell: 2, fixed: 0, hold: 0, cash: 6.5, inflation: 5, ltcg: 12.5, slab: 30, size: 150, unit: 'sqyd', land: 'plot', who: 'resident', risk: 'mid', where: '', citykm: 0, stagep: '' },
     cost: { brokerage: 1, legal: 25000, survey: 15000, develop: 0, want: 12 }, split: { p0: '', p1: '', p2: '', keep: 0 }, cyc: { n: 2, y1: 5, g1: 12, y2: 5, g2: 12, y3: 5, g3: 12, hold: 12, wait: 6, cut: 5 }, find: { loc: '', kind: 'plot' }

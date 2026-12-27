@@ -26,6 +26,8 @@ export function matrix(a, weights) { // growth leaves price out, so the two side
 
 // ---------- what if a project slips. Factors are assumptions, shown on the page.
 export const STRESS = [['cancel', 'It is cancelled', 0], ['d5', 'It opens five years late', .5], ['d2', 'It opens two years late', .8], ['half', 'Only half of it is built', .5]];
+// ---------- what if the evidence itself is wrong. Each test changes one input and leaves the rest
+export const DOUBTS = [['jobs', 'Fewer jobs come than hoped', v => ({ ...v, jobs: v.jobs === null ? null : v.jobs * .5 })], ['liquidity', 'Buyers are hard to find', v => ({ ...v, liquidity: v.liquidity === null ? null : v.liquidity * .5 })], ['value', 'Land costs 30% more than the record', v => ({ ...v, value: v.value === null ? null : Math.max(0, v.value - 30) })], ['noprice', 'The price evidence is taken away', v => ({ ...v, value: null })], ['nofuture', 'No planned project is ever built', v => ({ ...v, future: 0, exec: v.exec === null ? null : 0 })]];
 export function stressed(m, id, key) { const f = STRESS.find(s => s[0] === key)?.[2] ?? 1; return { ...m, hits: f ? m.hits.map(h => h.p.id === id ? { ...h, near: h.near * f } : h) : m.hits.filter(h => h.p.id !== id) }; }
 
 // ---------- land the user owns
@@ -50,7 +52,13 @@ export function register(groups) { // [[label, [source, ...]], ...] -> one row p
   const M = new Map(); for (const [label, L] of groups) for (const s of L) { const r = M.get(s.url) || { ...s, uses: new Set(), n: 0, host: s.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] }; r.uses.add(label); r.n++; M.set(s.url, r); }
   return [...M.values()].map(r => ({ ...r, uses: [...r.uses], gov: /\.(gov|nic)\.in$|(^|\.)rbi\.org\.in$/.test(r.host) })).sort((a, b) => b.gov - a.gov || b.n - a.n || a.host.localeCompare(b.host));
 }
-export function importGeo(text) { // GeoJSON points and polygons -> [{name, lat, lng, poly}]
+export function readKML(text) { // Placemarks with a Point or Polygon -> GeoJSON features
+  const un = t => t.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&').trim(), co = t => t.trim().split(/\s+/).map(c => c.split(',').slice(0, 2).map(Number)), F = [];
+  for (const [, m] of text.matchAll(/<(?:\w+:)?Placemark\b[^>]*>([\s\S]*?)<\/(?:\w+:)?Placemark>/g)) { const name = un(m.match(/<(?:\w+:)?name>([\s\S]*?)<\/(?:\w+:)?name>/)?.[1] || ''), pg = [...m.matchAll(/<(?:\w+:)?outerBoundaryIs>[\s\S]*?<(?:\w+:)?coordinates>([\s\S]*?)<\/(?:\w+:)?coordinates>/g)].map(x => [co(x[1])]), pt = m.match(/<(?:\w+:)?Point\b[\s\S]*?<(?:\w+:)?coordinates>([\s\S]*?)<\/(?:\w+:)?coordinates>/); if (pg.length) F.push({ type: 'Feature', properties: { name }, geometry: { type: 'MultiPolygon', coordinates: pg } }); else if (pt) F.push({ type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates: co(pt[1])[0] } }); }
+  return { type: 'FeatureCollection', features: F };
+}
+export function importGeo(text) { // GeoJSON or KML points and polygons -> [{name, lat, lng, poly}]
+  if (/^\s*(<\?xml|<kml)/.test(text)) text = JSON.stringify(readKML(text));
   const g = JSON.parse(text), F = g.type === 'FeatureCollection' ? g.features : g.type === 'Feature' ? [g] : [{ geometry: g, properties: {} }], ok = p => Array.isArray(p) && isFinite(p[0]) && isFinite(p[1]) && Math.abs(p[1]) <= 90 && Math.abs(p[0]) <= 180;
   return (F || []).slice(0, 100).flatMap((f, i) => { const G = f?.geometry, name = String(f?.properties?.name || `Imported ${i + 1}`).slice(0, 80); if (G?.type === 'Point' && ok(G.coordinates)) return [{ name, lat: +G.coordinates[1], lng: +G.coordinates[0] }]; const rings = G?.type === 'Polygon' ? [G.coordinates?.[0]] : G?.type === 'MultiPolygon' ? G.coordinates?.map(c => c[0]) : [];
     return (rings || []).filter(r => Array.isArray(r) && r.length >= 4 && r.length < 2000 && r.every(ok)).map((r, k, all) => { const q = r.slice(0, -1).map(p => [+p[1], +p[0]]); return { name: all.length > 1 ? `${name} (${k + 1})` : name, lat: q.reduce((s, p) => s + p[0], 0) / q.length, lng: q.reduce((s, p) => s + p[1], 0) / q.length, poly: q }; }); });

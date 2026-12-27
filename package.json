@@ -1,2 +1,2 @@
-{"name":"bhoomi-intelligence","version":"0.5.0","description":"Land research and due diligence for five Indian states","license":"MIT","type":"module","private":false,
+{"name":"bhoomi-intelligence","version":"0.6.0","description":"Land research and due diligence for the southern Indian states and Maharashtra","license":"MIT","type":"module","private":false,
 "scripts":{"start":"python3 -m http.server 8080","test":"node --test tests/*.test.mjs"}}

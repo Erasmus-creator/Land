@@ -6,11 +6,11 @@
 | --- | --- |
 | Maps, drawing, calculators, checklist, portals, law guide | Built, no running cost |
 | Street and satellite basemaps | Built for self-hosted copies |
-| Master plan, FTL and flood overlays | Needs official files and permission; georeferencing from scans adds error |
+| Master plan, FTL and flood overlays | Permission needed. Register, letters and private overlay are built |
 | Survey parcels and ownership | Manual lookup on state portals. No open API found |
 | Registered sale prices | No bulk source found. Collect by hand from certified copies |
 | Litigation search | Manual. eCourts uses a CAPTCHA, which must not be bypassed |
-| Satellite change detection | Feasible with Sentinel-2 as a scheduled job |
+| Satellite change | Built. The browser reads yearly land cover and dated pictures directly |
 | Document reading and AI answers | Feasible locally; needs a consent step and private storage |
 
 ## Now
@@ -55,4 +55,4 @@ Every record returns `source_url`, `published_on`, `retrieved_on`, `verification
 1. **Evidence:** open each official portal, confirm addresses, replace press sources with gazette notices, add HMDA lake notifications by survey number.
 2. **Layers:** zoning and FTL for one mandal as a pilot, with stated alignment error.
 3. **Server:** accounts, documents, price records.
-4. **Reach:** Telugu, Hindi, Kannada, Tamil and Marathi; detailed roads and more projects for the four newer states.
+4. **Reach:** Hindi, Kannada, Tamil, Marathi and Malayalam; detailed roads and more projects outside Telangana.
