@@ -212,6 +212,7 @@ export function canBuy(who, land, st) { st ||= 'TG'; // guided check: [tone, mes
   return ['good', who === 'resident' ? 'Yes, once title, approval and zoning are clear.' : 'Yes for residential or commercial property, paid through banking channels.', who === 'resident' ? 13 : 12];
 }
 export const DATASETS = [
+  ['Asking prices for plots', '37 places, from broker, listing and industry pages named on each place', '#navigator', 'Individual figures quoted with their source', 'What sellers ask, not sale prices. Reuse terms not confirmed.'],
   ['District and state boundaries', 'vardhan-maps, from OpenStreetMap', 'https://www.npmjs.com/package/vardhan-maps', 'ODbL 1.0', 'Approximate. Not survey-grade.'],
   ['Outer Ring Road and highways near Hyderabad', 'OpenStreetMap, read 26 Dec 2026', 'https://www.openstreetmap.org/copyright', 'ODbL 1.0', 'Joined through way centres, so lines can be off by a kilometre or more on curves.'],
   ['Main roads in other areas', 'Natural Earth 1:10m', 'https://www.naturalearthdata.com/', 'Public domain', 'Generalised. Many state highways and newer expressways are missing.'],

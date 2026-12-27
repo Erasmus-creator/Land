@@ -46,6 +46,7 @@ Every record returns `source_url`, `published_on`, `retrieved_on`, `verification
 ## Tests
 
 - Alpha Radar runs in the browser: a hexagon grid picks one post office per area, so no server or database is needed. `db/schema.sql` has no radar tables yet; add them with the server phase.
+- Investment Navigator also runs in the browser. Saved ads use the same private store as parcels, with an `ad` part, and never count as parcels until legal checks are started. Automated listing feeds need written permission or a licensed API first.
 - `npm test`: units, area, link parsing, exports, IRR, tax, break-even, veto rules and content checks. It reproduces the 76.3 score and the rotation example in the brief.
 - `python tests/e2e.py`: clicks every control in Chrome at three screen sizes.
 

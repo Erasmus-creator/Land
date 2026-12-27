@@ -4,7 +4,8 @@ const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
 export const state = Object.assign({ sites: [], weights: null, calc: {}, ratings: {}, compare: [] }, read());
 let remote = null, onChange = () => {};
 const pending = new Map(); let busy = false;
-export const live = () => state.sites.filter(s => !s.deleted);
+export const live = () => state.sites.filter(s => !s.deleted && !s.ad);
+export const ads = () => state.sites.filter(s => !s.deleted && s.ad); // saved advertisements share the private store but are not parcels
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; } }
 async function flush() {
   if (busy || !remote) return; busy = true;

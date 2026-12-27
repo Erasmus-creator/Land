@@ -39,7 +39,7 @@ export function initMap({ geo, T, esc, onPick, onSelect, onDone, toast }) {
   m.on('click', e => { const { lat, lng } = e.latlng; if (!mode) return onPick(lat, lng); if (mode === 'pin') { tool(null); temp.clearLayers(); dot(lat, lng, 7, 'c-mine').addTo(temp); return onDone({ lat, lng }); } pts.push([lat, lng]); sketch(); });
   const zoomed = () => root.classList.toggle('far', m.getZoom() < 9); m.on('zoomend', zoomed);
   zoomed();
-  const cellPane = m.createPane('cells'); cellPane.style.zIndex = 395; cellPane.style.pointerEvents = 'none'; const canvas = L.canvas({ pane: 'cells' }), cellG = G().addTo(m), ringG = G().addTo(m);
+  const cellPane = m.createPane('cells'); cellPane.style.zIndex = 395; cellPane.style.pointerEvents = 'none'; const canvas = L.canvas({ pane: 'cells' }), cellG = G().addTo(m), ringG = G().addTo(m), adG = G().addTo(m);
   return {
     cells(a) { cellG.clearLayers(); ringG.clearLayers(); (a || []).forEach(c => L.polygon(c.ring, { renderer: canvas, stroke: true, weight: .5, color: c.color, fillColor: c.color, fillOpacity: c.o, interactive: false }).addTo(cellG)); },
     rings(nodes, kms) { ringG.clearLayers(); kms.forEach(k => nodes.forEach(n => L.circle(n, { pane: 'lines', radius: k * 1000, className: 'p-ring', interactive: false }).addTo(ringG))); m.fitBounds(L.latLngBounds(nodes).pad(.1).extend(L.latLng(nodes[0]).toBounds(kms.at(-1) * 2000)), { animate: false }); },
@@ -48,6 +48,7 @@ export function initMap({ geo, T, esc, onPick, onSelect, onDone, toast }) {
     finish() { if (pts.length < 3) return toast('A boundary needs at least three corners.'); if (selfIntersects(pts)) return toast('Edges cross. Undo the last point first.'); const p = pts, [lat, lng] = centroid(p); tool(null); temp.clearLayers(); L.polygon(p, { className: 'p-draw', interactive: false }).addTo(temp); onDone({ lat, lng, poly: p }); },
     highlight(p, fly) { hl.clearLayers(); if (!p) return; if (!p.poly) dot(p.lat, p.lng, 13, 'c-sel').addTo(hl); if (fly) p.poly ? m.fitBounds(p.poly, { padding: [60, 60], maxZoom: 18, animate: false }) : m.setView([p.lat, p.lng], p.zoom || Math.max(m.getZoom(), 12), { animate: false }); },
     mine(sites) { saved.clearLayers(); sites.forEach(s => { const o = e => { if (mode) return; L.DomEvent.stop(e); onSelect(s.id); }; if (s.poly) L.polygon(s.poly, { className: 'p-mine' }).on('click', o).addTo(saved); dot(s.lat, s.lng, 7, 'c-mine').bindTooltip(...lab(s.name)).on('click', o).addTo(saved); }); },
+    ads(list, open) { adG.clearLayers(); list.forEach(s => { const o = e => { if (mode) return; L.DomEvent.stop(e); open(s.id); }; if (!s.exact) L.circle([s.lat, s.lng], { pane: 'lines', radius: 1500, className: 'p-ad', interactive: false }).addTo(adG); dot(s.lat, s.lng, 7, 'c-ad').bindTooltip(`${esc(s.name)}<br>${s.exact ? 'Position from the seller' : 'Approximate: locality only'}`).on('click', o).addTo(adG); }); },
     view: v => m.setView([v[0], v[1]], innerWidth < 700 ? Math.max(5, v[2] - 1) : v[2], { animate: false }), fit: f => m.fitBounds(L.geoJSON(f).getBounds(), { animate: false }), fitPoints: n => m.fitBounds(L.latLngBounds(n).pad(.3), { maxZoom: 12, animate: false }), size: () => m.invalidateSize({ animate: false }), show: () => setTimeout(() => m.invalidateSize(), 0)
   };
 }

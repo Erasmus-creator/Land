@@ -25,6 +25,7 @@ Your own copy also gets the street and satellite basemaps. The preview hosted on
 | --- | --- |
 | Map | State picker; search 45,000 localities, PIN codes, coordinates and long Google Maps links; pins, boundaries, area, distance, layers, share links, GeoJSON and KML |
 | Alpha Radar | Ranks 109 locations or scans every village within 200 km; growth map, project impact zones, scenarios with a chance simulation, price ceiling, budget finder, hold or rotate, history cases, fixed-question analyst, reports |
+| Investment Navigator | Works back from money, target and years to the growth needed; matches places by budget; links to listing sites; checks ads you paste in for cost, price, gaps and risks; compares up to ten; tests splitting or re-investing the money; saves searches and exports a report |
 | Infrastructure | 40 projects in five states, with stage, status, caution, date and sources |
 | Prices | 11 reported government prices (none yet for Andhra Pradesh or Tamil Nadu), unit and price converter |
 | Score | 8 weighted factors, evidence coverage, legal veto |
@@ -44,6 +45,7 @@ Your own copy also gets the street and satellite basemaps. The preview hosted on
 - Locality points are post offices, so some villages are missing or misplaced.
 - Score weights are untested, in both the main score and Alpha Radar. No backtest is possible without registered sale prices.
 - Alpha Radar uses government values for 31 places near Hyderabad only. It has no satellite, sales-count or live news data.
+- Investment Navigator bundles no advertisements and fetches none, because listing sites publish no reuse permission. Asking prices cover 37 places and are not sale prices. No live monitoring.
 - GO 111 is flagged by mandal and by distance to the two lakes, not by the official village list.
 - Not built: survey parcels, zoning, FTL and flood layers, metro distances, satellite change detection, document reading, accounts, news, auctions feed, Indian languages.
 
@@ -60,6 +62,9 @@ index.html  css/  js/        the app
   js/radar.js                     tested Alpha Radar engine
   js/radar-data.js                its evidence: government values, history, dates
   js/radar-ui.js                  its pages
+  js/nav.js                       tested Investment Navigator engine: goal, match, ad reader, deal, splits, cycles
+  js/nav-data.js                  asking prices with sources, site links, seller questions
+  js/nav-ui.js                    its pages
   js/store.js                     saved land and downloads
 data/                        map layers and localities
 db/schema.sql                PostGIS schema for the later server version
