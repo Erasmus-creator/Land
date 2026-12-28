@@ -3,7 +3,15 @@
   "h": [],
   "seen": "2026-12-28"
  },
+ "https://bhulekh.mahabhumi.gov.in/": {
+  "h": [],
+  "seen": "2026-12-28"
+ },
  "https://bhuvan.nrsc.gov.in/": {
+  "h": [],
+  "seen": "2026-12-28"
+ },
+ "https://www.hmda.gov.in/": {
   "h": [],
   "seen": "2026-12-28"
  },
@@ -15,19 +23,11 @@
   "h": [],
   "seen": "2026-12-28"
  },
- "https://bhulekh.mahabhumi.gov.in/": {
-  "h": [],
-  "seen": "2026-12-28"
- },
  "https://www.indiacode.nic.in/bitstream/123456789/8710/1/act_3_of_2006.pdf": {
   "h": [],
   "seen": "2026-12-28"
  },
  "https://www.indiacode.nic.in/bitstream/123456789/15605/1/the_kerala_land_reforms_act%2C_1963_%28no.1_of_1964%29.pdf": {
-  "h": [],
-  "seen": "2026-12-28"
- },
- "https://www.hmda.gov.in/": {
   "h": [],
   "seen": "2026-12-28"
  },
@@ -43,11 +43,11 @@
   ],
   "seen": "2026-12-28"
  },
- "https://revenue.py.gov.in/dos.html": {
+ "https://www.hmda.gov.in/master-planning-2031/": {
   "h": [],
   "seen": "2026-12-28"
  },
- "https://www.hmda.gov.in/master-planning-2031/": {
+ "https://revenue.py.gov.in/dos.html": {
   "h": [],
   "seen": "2026-12-28"
  },
@@ -171,6 +171,10 @@
   "h": [],
   "seen": "2026-12-28"
  },
+ "https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/flood_hz/flood_hz.php": {
+  "h": [],
+  "seen": "2026-12-28"
+ },
  "https://buildnow.telangana.gov.in/": {
   "h": [
    "ddf613e11ff0",
@@ -194,7 +198,15 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://crda.ap.gov.in/": {
+  "h": [],
+  "seen": "2026-12-28"
+ },
  "https://digitalsatbara.mahabhumi.gov.in/": {
+  "h": [],
+  "seen": "2026-12-28"
+ },
+ "http://erekha.kerala.gov.in/": {
   "h": [],
   "seen": "2026-12-28"
  },
@@ -206,14 +218,6 @@
   ],
   "seen": "2026-12-28"
  },
- "http://erekha.kerala.gov.in/": {
-  "h": [],
-  "seen": "2026-12-28"
- },
- "https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/flood_hz/flood_hz.php": {
-  "h": [],
-  "seen": "2026-12-28"
- },
  "https://maharera.maharashtra.gov.in/": {
   "h": [
    "1083d663e655"
@@ -221,10 +225,6 @@
   "seen": "2026-12-28"
  },
  "https://nhai.gov.in/": {
-  "h": [],
-  "seen": "2026-12-28"
- },
- "https://crda.ap.gov.in/": {
   "h": [],
   "seen": "2026-12-28"
  },
@@ -238,6 +238,12 @@
  },
  "https://www.rbi.org.in/": {
   "h": [],
+  "seen": "2026-12-28"
+ },
+ "https://registration.kerala.gov.in/en/home/": {
+  "h": [
+   "f32df0974a14"
+  ],
   "seen": "2026-12-28"
  },
  "https://regn.py.gov.in/faq.html": {
@@ -255,12 +261,6 @@
  },
  "https://regn.py.gov.in/": {
   "h": [],
-  "seen": "2026-12-28"
- },
- "https://registration.kerala.gov.in/en/home/": {
-  "h": [
-   "f32df0974a14"
-  ],
   "seen": "2026-12-28"
  },
  "https://rera.telangana.gov.in/": {
@@ -294,24 +294,6 @@
    "c803e2250fe6",
    "0177f8225908",
    "a1b70d840db3"
-  ],
-  "seen": "2026-12-28"
- },
- "https://assetlyhq.com/tools/guidance-value-explorer/telangana/sangareddy/": {
-  "h": [
-   "b57e61b4bc38",
-   "c803e2250fe6",
-   "0177f8225908",
-   "1f2d1b163f40"
-  ],
-  "seen": "2026-12-28"
- },
- "https://assetlyhq.com/tools/guidance-value-explorer/telangana/yadadri-bhuvanagiri/": {
-  "h": [
-   "aafeb472aecf",
-   "c803e2250fe6",
-   "0177f8225908",
-   "701911e3bfa6"
   ],
   "seen": "2026-12-28"
  },
@@ -543,21 +525,12 @@
   ],
   "seen": "2026-12-28"
  },
- "https://assetlyhq.com/tools/guidance-value-explorer/telangana/medchal-malkajgiri/": {
+ "https://assetlyhq.com/tools/guidance-value-explorer/telangana/sangareddy/": {
   "h": [
-   "d43425fa699c",
+   "b57e61b4bc38",
    "c803e2250fe6",
    "0177f8225908",
-   "88d44681046a"
-  ],
-  "seen": "2026-12-28"
- },
- "https://assetlyhq.com/tools/guidance-value-explorer/telangana/siddipet/": {
-  "h": [
-   "1394249bfbb2",
-   "c803e2250fe6",
-   "0177f8225908",
-   "43bbad6cab55"
+   "1f2d1b163f40"
   ],
   "seen": "2026-12-28"
  },
@@ -568,12 +541,12 @@
   ],
   "seen": "2026-12-28"
  },
- "https://assetlyhq.com/tools/guidance-value-explorer/telangana/vikarabad/": {
+ "https://assetlyhq.com/tools/guidance-value-explorer/telangana/yadadri-bhuvanagiri/": {
   "h": [
-   "992efb013a7b",
+   "aafeb472aecf",
    "c803e2250fe6",
    "0177f8225908",
-   "0eb3cc5159e8"
+   "701911e3bfa6"
   ],
   "seen": "2026-12-28"
  },
@@ -598,12 +571,12 @@
   ],
   "seen": "2026-12-28"
  },
- "https://assetlyhq.com/tools/guidance-value-explorer/telangana/medak/": {
+ "https://assetlyhq.com/tools/guidance-value-explorer/telangana/medchal-malkajgiri/": {
   "h": [
-   "64e253ad6a9e",
+   "d43425fa699c",
    "c803e2250fe6",
    "0177f8225908",
-   "04c68af1885c"
+   "88d44681046a"
   ],
   "seen": "2026-12-28"
  },
@@ -624,12 +597,45 @@
   ],
   "seen": "2026-12-28"
  },
- "https://assetlyhq.com/tools/guidance-value-explorer/telangana/mahabubnagar/": {
+ "https://assetlyhq.com/tools/guidance-value-explorer/telangana/siddipet/": {
   "h": [
-   "e7307efeaede",
+   "1394249bfbb2",
+   "c803e2250fe6",
+   "0177f8225908",
+   "43bbad6cab55"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://assetlyhq.com/tools/guidance-value-explorer/telangana/vikarabad/": {
+  "h": [
+   "992efb013a7b",
    "c803e2250fe6",
    "0177f8225908",
    "0eb3cc5159e8"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.nobroker.in/blog/best-place-to-buy-plot-in-pune/": {
+  "h": [
+   "315312d2628b",
+   "20c9d4e63c89",
+   "0cf76ce08ddd",
+   "b9a045f1956a",
+   "87ec1fea8f69",
+   "a25c70dd8241",
+   "0ebc0f826853",
+   "2de9a4330f79",
+   "3ad1dcf37c62",
+   "d1b2c275e3a6",
+   "db3584d97ded",
+   "9f0c68f95b2a",
+   "b630b0a3a5bf",
+   "15ca37ccb692",
+   "2749228967a4",
+   "9f48a0c402a5",
+   "3f6795673d79",
+   "40df94c89236",
+   "29441347529e"
   ],
   "seen": "2026-12-28"
  },
@@ -674,6 +680,15 @@
    "76b93f214f80",
    "a507c13a23d7",
    "0c06510537ee"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://assetlyhq.com/tools/guidance-value-explorer/telangana/medak/": {
+  "h": [
+   "64e253ad6a9e",
+   "c803e2250fe6",
+   "0177f8225908",
+   "04c68af1885c"
   ],
   "seen": "2026-12-28"
  },
@@ -735,6 +750,75 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://assetlyhq.com/tools/guidance-value-explorer/telangana/mahabubnagar/": {
+  "h": [
+   "e7307efeaede",
+   "c803e2250fe6",
+   "0177f8225908",
+   "0eb3cc5159e8"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.nobroker.in/blog/agriculture-land-purchase-rules-in-tamil-nadu/": {
+  "h": [
+   "fd59628dd2ba",
+   "7a0d4e77c7aa",
+   "92a08e7b417e",
+   "6af8a78991b6",
+   "ba57d92a6d07",
+   "8bdf90909407",
+   "6bcc0243a4c5",
+   "266c0a11c15d",
+   "e053d098b5e9",
+   "22bf3dc017f0",
+   "25b2616c2735",
+   "2ba5b7876763",
+   "037ef0595b01",
+   "181f4d7b9c13",
+   "b9babde56366",
+   "3f929a85f564",
+   "00386aba6e96",
+   "7ba447bb43c7",
+   "5e694b0aa727",
+   "a717830c32a0",
+   "55d0d00c489a",
+   "ed2f395f5194",
+   "77f850bc994f",
+   "3fd780b5f267",
+   "f554823933af",
+   "42c8a295292b",
+   "be2e0f24bda8",
+   "f7fa673070d5",
+   "9124ec2e669b",
+   "70428df97b89",
+   "d66d7880f01f",
+   "dc4b58deafab",
+   "c78baa448dfb",
+   "e59d6fc6482e",
+   "b832770a29ed",
+   "c79a257eb15f",
+   "c5bdf4015212",
+   "e16441343770",
+   "3b102dd4eed1",
+   "00f3d7971ef9",
+   "e489a5d4961c",
+   "089a99888e87",
+   "ef837c0b4534",
+   "5c14fbd16822",
+   "602868c88ffa",
+   "8b9a2455378b",
+   "10e9ac0e6e56",
+   "de0ac7ef21db",
+   "281c77bd0b74",
+   "ea24f2ca075e",
+   "600a3ff909dc",
+   "addcbc267b70",
+   "d95419e14817",
+   "8c14ed15ab3e",
+   "6200df19d5b7"
+  ],
+  "seen": "2026-12-28"
+ },
  "https://www.talkinglands.com/blr/strr-north-kwin-city-bengaluru-status": {
   "h": [
    "8ab60f02e7e2",
@@ -776,30 +860,6 @@
    "59809d070e2a",
    "e8c4c8ebe884",
    "e6bd27a49e17"
-  ],
-  "seen": "2026-12-28"
- },
- "https://www.nobroker.in/blog/best-place-to-buy-plot-in-pune/": {
-  "h": [
-   "315312d2628b",
-   "20c9d4e63c89",
-   "0cf76ce08ddd",
-   "b9a045f1956a",
-   "87ec1fea8f69",
-   "a25c70dd8241",
-   "0ebc0f826853",
-   "2de9a4330f79",
-   "3ad1dcf37c62",
-   "d1b2c275e3a6",
-   "db3584d97ded",
-   "9f0c68f95b2a",
-   "b630b0a3a5bf",
-   "15ca37ccb692",
-   "2749228967a4",
-   "9f48a0c402a5",
-   "3f6795673d79",
-   "40df94c89236",
-   "29441347529e"
   ],
   "seen": "2026-12-28"
  },
@@ -918,62 +978,25 @@
   ],
   "seen": "2026-12-28"
  },
- "https://www.nobroker.in/blog/agriculture-land-purchase-rules-in-tamil-nadu/": {
+ "https://www.nobroker.in/blog/agriculture-land-purchase-rules-in-maharashtra/": {
   "h": [
-   "fd59628dd2ba",
-   "7a0d4e77c7aa",
-   "92a08e7b417e",
-   "6af8a78991b6",
-   "ba57d92a6d07",
-   "8bdf90909407",
-   "6bcc0243a4c5",
-   "266c0a11c15d",
-   "e053d098b5e9",
-   "22bf3dc017f0",
-   "25b2616c2735",
-   "2ba5b7876763",
-   "037ef0595b01",
-   "181f4d7b9c13",
-   "b9babde56366",
-   "3f929a85f564",
-   "00386aba6e96",
-   "7ba447bb43c7",
-   "5e694b0aa727",
-   "a717830c32a0",
-   "55d0d00c489a",
-   "ed2f395f5194",
-   "77f850bc994f",
-   "3fd780b5f267",
-   "f554823933af",
-   "42c8a295292b",
-   "be2e0f24bda8",
-   "f7fa673070d5",
-   "9124ec2e669b",
-   "70428df97b89",
-   "d66d7880f01f",
-   "dc4b58deafab",
-   "c78baa448dfb",
-   "e59d6fc6482e",
-   "b832770a29ed",
-   "c79a257eb15f",
-   "c5bdf4015212",
-   "e16441343770",
-   "3b102dd4eed1",
-   "00f3d7971ef9",
-   "e489a5d4961c",
-   "089a99888e87",
-   "ef837c0b4534",
-   "5c14fbd16822",
-   "602868c88ffa",
-   "8b9a2455378b",
-   "10e9ac0e6e56",
-   "de0ac7ef21db",
-   "281c77bd0b74",
-   "ea24f2ca075e",
-   "600a3ff909dc",
-   "addcbc267b70",
-   "d95419e14817",
-   "8c14ed15ab3e",
+   "006d6f60a261",
+   "e11df9258a64",
+   "a4e9a6f5437f",
+   "d6fd7f36361f",
+   "63b4acaca014",
+   "4127ca4c1b8d",
+   "d70a32b302c2",
+   "d6bcb2a3afb8",
+   "464c4be41973",
+   "2badaa4600f5",
+   "98dab3f479c0",
+   "c9eb0a83f86c",
+   "f0adfbcbabd6",
+   "c24a5399686c",
+   "0f6af8962c03",
+   "98403253c4de",
+   "034855a01ce8",
    "6200df19d5b7"
   ],
   "seen": "2026-12-28"
@@ -1153,29 +1176,6 @@
   ],
   "seen": "2026-12-28"
  },
- "https://www.nobroker.in/blog/agriculture-land-purchase-rules-in-maharashtra/": {
-  "h": [
-   "006d6f60a261",
-   "e11df9258a64",
-   "a4e9a6f5437f",
-   "d6fd7f36361f",
-   "63b4acaca014",
-   "4127ca4c1b8d",
-   "d70a32b302c2",
-   "d6bcb2a3afb8",
-   "464c4be41973",
-   "2badaa4600f5",
-   "98dab3f479c0",
-   "c9eb0a83f86c",
-   "f0adfbcbabd6",
-   "c24a5399686c",
-   "0f6af8962c03",
-   "98403253c4de",
-   "034855a01ce8",
-   "6200df19d5b7"
-  ],
-  "seen": "2026-12-28"
- },
  "https://1acre.in/map-layers/maharashtra/new-purandar-airport": {
   "h": [
    "8951e9a78a19",
@@ -1289,6 +1289,41 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://1acre.in/guides/telangana/can-i-buy-land-in-telangana": {
+  "h": [
+   "915eae60e568",
+   "e17c37b38ec4",
+   "4ce6c75bc351",
+   "868558e94e84",
+   "76fb4047da15",
+   "af23bc24f518",
+   "5e5553a35aa9",
+   "b0e3d8a6f6d8",
+   "977ac18ce589",
+   "ff5e57877db3",
+   "917e51eb993e",
+   "87d1c3a42017"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.deccanchronicle.com/southern-states/telangana/land-acquisition-for-rrr-north-completed-says-komatireddy-1994524": {
+  "h": [
+   "9deb492382e5",
+   "e962174848f4",
+   "d41d87f2e43b",
+   "b7cfe9bbd7e0",
+   "67c477bc5d87",
+   "c49e29d02d4a",
+   "65c4fb2485b3",
+   "7b0818f857db",
+   "5c101b2381fa",
+   "57d37e389739",
+   "f662de208edd",
+   "ebe13b430b6a",
+   "f4d71f619fac"
+  ],
+  "seen": "2026-12-28"
+ },
  "https://2bigha.ai/blogs/agricultural-land-telangana-legal-rules": {
   "h": [
    "5ef615379faf",
@@ -1322,41 +1357,6 @@
   ],
   "seen": "2026-12-28"
  },
- "https://www.deccanchronicle.com/southern-states/telangana/land-acquisition-for-rrr-north-completed-says-komatireddy-1994524": {
-  "h": [
-   "9deb492382e5",
-   "e962174848f4",
-   "d41d87f2e43b",
-   "b7cfe9bbd7e0",
-   "67c477bc5d87",
-   "c49e29d02d4a",
-   "65c4fb2485b3",
-   "7b0818f857db",
-   "5c101b2381fa",
-   "57d37e389739",
-   "f662de208edd",
-   "ebe13b430b6a",
-   "f4d71f619fac"
-  ],
-  "seen": "2026-12-28"
- },
- "https://1acre.in/guides/telangana/can-i-buy-land-in-telangana": {
-  "h": [
-   "915eae60e568",
-   "e17c37b38ec4",
-   "4ce6c75bc351",
-   "868558e94e84",
-   "76fb4047da15",
-   "af23bc24f518",
-   "5e5553a35aa9",
-   "b0e3d8a6f6d8",
-   "977ac18ce589",
-   "ff5e57877db3",
-   "917e51eb993e",
-   "87d1c3a42017"
-  ],
-  "seen": "2026-12-28"
- },
  "https://www.deccanchronicle.com/amp/southern-states/tamil-nadu/puducherry-budget-2026-1982036": {
   "h": [
    "df62c5e32b28",
@@ -1366,6 +1366,30 @@
    "69af8e7228d4",
    "069b39cfd94c",
    "e2c8c3805af3"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://2bigha.ai/blogs/buy-agricultural-land-in-puducherry": {
+  "h": [
+   "aab5518692e5",
+   "7ed88d749117",
+   "30e9d8433f43",
+   "d35cbdda134f",
+   "78f946c3f20d",
+   "a2752fee3ae6",
+   "644abf0bc062",
+   "c7187726beca",
+   "f3a4456277c5",
+   "a4f9e7cf6733",
+   "08bfc03d57aa",
+   "60f198f588b8",
+   "b9e43cfb7770",
+   "c2e98b803a80",
+   "85476ed2e7c3",
+   "1e115f5cb408",
+   "2bf05abbd337",
+   "f8b03fffb8d4",
+   "5f6026e864c6"
   ],
   "seen": "2026-12-28"
  },
@@ -1398,30 +1422,6 @@
   ],
   "seen": "2026-12-28"
  },
- "https://2bigha.ai/blogs/buy-agricultural-land-in-puducherry": {
-  "h": [
-   "aab5518692e5",
-   "7ed88d749117",
-   "30e9d8433f43",
-   "d35cbdda134f",
-   "78f946c3f20d",
-   "a2752fee3ae6",
-   "644abf0bc062",
-   "c7187726beca",
-   "f3a4456277c5",
-   "a4f9e7cf6733",
-   "08bfc03d57aa",
-   "60f198f588b8",
-   "b9e43cfb7770",
-   "c2e98b803a80",
-   "85476ed2e7c3",
-   "1e115f5cb408",
-   "2bf05abbd337",
-   "f8b03fffb8d4",
-   "5f6026e864c6"
-  ],
-  "seen": "2026-12-28"
- },
  "https://www.deccanchronicle.com/southern-states/telangana/hmda-e-auction-draws-strong-response-1984372": {
   "h": [
    "ca5ee8bfe7dd",
@@ -1431,6 +1431,56 @@
    "efa8508cc359",
    "c0a1acb59144",
    "ec2fc35254c4"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://1acre.in/guides/how-to-buy-land-in-andhra-pradesh": {
+  "h": [
+   "a71908f7951a",
+   "f1fc15885e25",
+   "248cd727488a",
+   "9f3e69ada4cd",
+   "7fe4c9be6cca",
+   "8c26e9e7a2ed",
+   "46eac39f6e26",
+   "e0d3b9269e32",
+   "d7f5eaae9718",
+   "8c4981e4e594",
+   "bbf65aa689ff",
+   "eb5c90e7923b",
+   "54fa52e5f5bf",
+   "a6f229371dc0",
+   "fbdd32364baf",
+   "3c730d439357",
+   "dbb424a02e35",
+   "52edae3e8968",
+   "dac47668604b",
+   "ff6370cacd50",
+   "ab476d8790d0",
+   "8cd92f9cde24",
+   "9136b9c38433",
+   "03356ae34eca",
+   "f07204c3b048",
+   "d9b1132cf439",
+   "a9cbdd28097f",
+   "2b060ef42f04",
+   "a6425a48dbaf",
+   "404106781bca",
+   "c9afec1bb723",
+   "1076e6551226",
+   "504b0c105011",
+   "88ecc58d6ce6",
+   "b2dc27fb9850",
+   "0b646d89f43c",
+   "9ecba8b944fc",
+   "ea3874113d7a",
+   "d1310d37b904",
+   "9f34b936e57a",
+   "39a13f39b0c6",
+   "3b385479ee54",
+   "d63372d7951b",
+   "e31fa7ea3961",
+   "99fefaa507d1"
   ],
   "seen": "2026-12-28"
  },
@@ -1577,6 +1627,18 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://en.wikipedia.org/wiki/Peripheral_Ring_Road": {
+  "h": [
+   "6f170f64851b",
+   "d6ec8a158863",
+   "1fdb3f95fb0f"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://deccanchronicle.com/southern-states/andhra-pradesh/amaravati-crda-land-prices-rebound-to-2019-levels-899295": {
+  "h": [],
+  "seen": "2026-12-28"
+ },
  "https://www.deccanchronicle.com/southern-states/telangana/telangana-government-offers-plots-cash-for-future-city-lands-1888510": {
   "h": [
    "70e4652d8afe",
@@ -1590,64 +1652,6 @@
    "c1c3846db0e4",
    "265781e98f13",
    "215a581f6e58"
-  ],
-  "seen": "2026-12-28"
- },
- "https://1acre.in/guides/how-to-buy-land-in-andhra-pradesh": {
-  "h": [
-   "a71908f7951a",
-   "f1fc15885e25",
-   "248cd727488a",
-   "9f3e69ada4cd",
-   "7fe4c9be6cca",
-   "8c26e9e7a2ed",
-   "46eac39f6e26",
-   "e0d3b9269e32",
-   "d7f5eaae9718",
-   "8c4981e4e594",
-   "bbf65aa689ff",
-   "eb5c90e7923b",
-   "54fa52e5f5bf",
-   "a6f229371dc0",
-   "fbdd32364baf",
-   "3c730d439357",
-   "dbb424a02e35",
-   "52edae3e8968",
-   "dac47668604b",
-   "ff6370cacd50",
-   "ab476d8790d0",
-   "8cd92f9cde24",
-   "9136b9c38433",
-   "03356ae34eca",
-   "f07204c3b048",
-   "d9b1132cf439",
-   "a9cbdd28097f",
-   "2b060ef42f04",
-   "a6425a48dbaf",
-   "404106781bca",
-   "c9afec1bb723",
-   "1076e6551226",
-   "504b0c105011",
-   "88ecc58d6ce6",
-   "b2dc27fb9850",
-   "0b646d89f43c",
-   "9ecba8b944fc",
-   "ea3874113d7a",
-   "d1310d37b904",
-   "9f34b936e57a",
-   "39a13f39b0c6",
-   "3b385479ee54",
-   "d63372d7951b",
-   "e31fa7ea3961",
-   "99fefaa507d1"
-  ],
-  "seen": "2026-12-28"
- },
- "https://en.wikipedia.org/wiki/Peripheral_Ring_Road": {
-  "h": [
-   "6f170f64851b",
-   "d6ec8a158863",
-   "1fdb3f95fb0f"
   ],
   "seen": "2026-12-28"
  },
@@ -1738,10 +1742,27 @@
   ],
   "seen": "2026-12-28"
  },
- "https://en.wikipedia.org/wiki/Hyderabad%E2%80%93Amaravati_Greenfield_Expressway": {
+ "https://1acre.in/guides/kerala/can-i-buy-land-in-kerala": {
   "h": [
-   "3787f2411e9d",
-   "8361eaceed5d"
+   "bf1c15b09374",
+   "f8e29bd9fd74",
+   "1810354b4cc5",
+   "db5d2eddb9ce",
+   "9c57017ed848",
+   "126d6e20cdef",
+   "666830f27d97",
+   "8d11cde66a81",
+   "561521553250",
+   "f5ac364cf7e4",
+   "8a4377bf080a",
+   "106513d74202",
+   "9ec209995ade",
+   "a47e0ab3eaf2",
+   "2c9c1e88ad14",
+   "977ac18ce589",
+   "ff5e57877db3",
+   "917e51eb993e",
+   "6800969e4c80"
   ],
   "seen": "2026-12-28"
  },
@@ -1795,73 +1816,16 @@
   ],
   "seen": "2026-12-28"
  },
- "https://1acre.in/guides/kerala/can-i-buy-land-in-kerala": {
+ "https://en.wikipedia.org/wiki/Hyderabad%E2%80%93Amaravati_Greenfield_Expressway": {
   "h": [
-   "bf1c15b09374",
-   "f8e29bd9fd74",
-   "1810354b4cc5",
-   "db5d2eddb9ce",
-   "9c57017ed848",
-   "126d6e20cdef",
-   "666830f27d97",
-   "8d11cde66a81",
-   "561521553250",
-   "f5ac364cf7e4",
-   "8a4377bf080a",
-   "106513d74202",
-   "9ec209995ade",
-   "a47e0ab3eaf2",
-   "2c9c1e88ad14",
-   "977ac18ce589",
-   "ff5e57877db3",
-   "917e51eb993e",
-   "6800969e4c80"
+   "3787f2411e9d",
+   "8361eaceed5d"
   ],
   "seen": "2026-12-28"
  },
  "https://en.wikipedia.org/wiki/Outer_Ring_Road,_Amaravati": {
   "h": [
    "684268264d8d"
-  ],
-  "seen": "2026-12-28"
- },
- "https://1acre.in/plots-for-sale/choutuppal-yadadri-bhuvanagiri-telangana/by-owner": {
-  "h": [
-   "ee3cfe022506",
-   "9346c77fb505",
-   "f00e93ac16e9",
-   "45c48392ff86",
-   "07045cfd082a",
-   "efae13029e6d",
-   "8801e04cc149",
-   "9e85bd948e52",
-   "d2457c8229ae",
-   "44fe85f987f1"
-  ],
-  "seen": "2026-12-28"
- },
- "https://en.wikipedia.org/wiki/Alluri_Sitarama_Raju_International_Airport": {
-  "h": [
-   "43f5141b39ba",
-   "9ea311d4232d",
-   "d560a95516b0",
-   "9607365d7420",
-   "2c567a17bb26",
-   "fb38e9aacaeb",
-   "28ebc244f72a",
-   "e961c12c0e6e",
-   "b31b5a611918",
-   "1694bcf5c7f3",
-   "364437516431",
-   "84fe48abaa4e",
-   "f4d799ee8232",
-   "8fba4c8d4a68",
-   "7586b9239af8",
-   "70a13b8d2851",
-   "06da9bbaed90",
-   "9976efbf89e7",
-   "c6cace86b55a",
-   "4047e23c4496"
   ],
   "seen": "2026-12-28"
  },
@@ -1933,6 +1897,88 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://en.wikipedia.org/wiki/Alluri_Sitarama_Raju_International_Airport": {
+  "h": [
+   "43f5141b39ba",
+   "9ea311d4232d",
+   "d560a95516b0",
+   "9607365d7420",
+   "2c567a17bb26",
+   "fb38e9aacaeb",
+   "28ebc244f72a",
+   "e961c12c0e6e",
+   "b31b5a611918",
+   "1694bcf5c7f3",
+   "364437516431",
+   "84fe48abaa4e",
+   "f4d799ee8232",
+   "8fba4c8d4a68",
+   "7586b9239af8",
+   "70a13b8d2851",
+   "06da9bbaed90",
+   "9976efbf89e7",
+   "c6cace86b55a",
+   "4047e23c4496"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.indianaviationnews.net/home/2026/12/mamnoor-airport-to-be-ready-by-august-2028-foundation-stone-likely-early-next-year.html": {
+  "h": [
+   "254e9db6d006",
+   "57d7af80ea06",
+   "cae1c8fe6954",
+   "8cca3a764033",
+   "1a05ab18104d",
+   "9dabc20297b2",
+   "8ca6df08b87d",
+   "a2ac8ce293af",
+   "cf8090ce7ad5",
+   "62bd13f12777",
+   "bcdece11afde"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://mypropertypoint.com/blog/chennai-peripheral-ring-road-map-route": {
+  "h": [
+   "8ad2dc719e4e",
+   "c587294651cc",
+   "8c012fdb61f9",
+   "16ed57631518",
+   "778267c98292",
+   "119022923270",
+   "3867ba3eb014",
+   "58b8a84455b0",
+   "2cd435037059",
+   "eb4a4f477b7b",
+   "3f9624c5bb90",
+   "fcedb01bf44e",
+   "028e70085af6",
+   "6d7ec9400b2d",
+   "e6d92b143503",
+   "1941991f1bba",
+   "b25ed045b95b",
+   "3e8044ca4848",
+   "b6ccc9093696",
+   "6680236e789e",
+   "e91e86767bac"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://1acre.in/plots-for-sale/choutuppal-yadadri-bhuvanagiri-telangana/by-owner": {
+  "h": [
+   "ee3cfe022506",
+   "9346c77fb505",
+   "f00e93ac16e9",
+   "45c48392ff86",
+   "07045cfd082a",
+   "efae13029e6d",
+   "8801e04cc149",
+   "9e85bd948e52",
+   "d2457c8229ae",
+   "44fe85f987f1"
+  ],
+  "seen": "2026-12-28"
+ },
  "https://en.wikipedia.org/wiki/Blue_Line_(Namma_Metro)": {
   "h": [
    "ec688c4e869f",
@@ -1972,47 +2018,6 @@
    "0ff454bce487",
    "61788de41b2f",
    "b9dd47e3bcff"
-  ],
-  "seen": "2026-12-28"
- },
- "https://mypropertypoint.com/blog/chennai-peripheral-ring-road-map-route": {
-  "h": [
-   "8ad2dc719e4e",
-   "c587294651cc",
-   "8c012fdb61f9",
-   "16ed57631518",
-   "778267c98292",
-   "119022923270",
-   "3867ba3eb014",
-   "58b8a84455b0",
-   "2cd435037059",
-   "eb4a4f477b7b",
-   "3f9624c5bb90",
-   "fcedb01bf44e",
-   "028e70085af6",
-   "6d7ec9400b2d",
-   "e6d92b143503",
-   "1941991f1bba",
-   "b25ed045b95b",
-   "3e8044ca4848",
-   "b6ccc9093696",
-   "6680236e789e",
-   "e91e86767bac"
-  ],
-  "seen": "2026-12-28"
- },
- "https://en.wikipedia.org/wiki/Chennai_Parandur_Airport": {
-  "h": [
-   "2d8ca4681f25",
-   "1ed4d2700c77",
-   "30f45f8a4f9d",
-   "f967cde2bee0",
-   "7e2ebb13ec7e",
-   "a0ee9d356ff5",
-   "c467de56d5ea",
-   "79b2c4b74d04",
-   "11e858e1dcc3",
-   "5df78d5e92bb"
   ],
   "seen": "2026-12-28"
  },
@@ -2225,16 +2230,18 @@
   ],
   "seen": "2026-12-28"
  },
- "https://en.wikipedia.org/wiki/Yellow_Line_(Chennai_Metro)": {
+ "https://en.wikipedia.org/wiki/Chennai_Parandur_Airport": {
   "h": [
-   "24309fbc06f1",
-   "d9f586884830",
-   "131f5bc87291",
-   "61d2b7bea74e",
-   "346c739365b4",
-   "7c1414ae2d1d",
-   "23a8c577b9ce",
-   "6740534e315b"
+   "2d8ca4681f25",
+   "1ed4d2700c77",
+   "30f45f8a4f9d",
+   "f967cde2bee0",
+   "7e2ebb13ec7e",
+   "a0ee9d356ff5",
+   "c467de56d5ea",
+   "79b2c4b74d04",
+   "11e858e1dcc3",
+   "5df78d5e92bb"
   ],
   "seen": "2026-12-28"
  },
@@ -2328,6 +2335,19 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://en.wikipedia.org/wiki/Yellow_Line_(Chennai_Metro)": {
+  "h": [
+   "24309fbc06f1",
+   "d9f586884830",
+   "131f5bc87291",
+   "61d2b7bea74e",
+   "346c739365b4",
+   "7c1414ae2d1d",
+   "23a8c577b9ce",
+   "6740534e315b"
+  ],
+  "seen": "2026-12-28"
+ },
  "https://newsmeter.in/hyderabad/rs-237-crore-per-acre-land-prices-in-hyderabads-raidurg-hit-new-high-at-tgiic-auction-768936": {
   "h": [
    "4e1557ec9890",
@@ -2348,27 +2368,11 @@
  "https://www.thehansindia.com/news/cities/hyderabad/hmda-bachupally-e-auction-fetches-rs-5543-crore-1144249": {
   "h": [
    "0edde399e1be",
-   "1c583ee30e3d",
    "00f06c261855",
    "f943d66fd6b4",
    "76f109f2adfd",
    "45204c4f9f27",
    "c45b160cc741"
-  ],
-  "seen": "2026-12-28"
- },
- "https://thenewsmill.com/2026/05/pm-modi-opens-rs-9400-crore-projects-in-hyderabad-to-boost-manufacturing-and-connectivity/": {
-  "h": [
-   "e5b2f819d04f",
-   "7d7c79f3c33d",
-   "35cc2a16ac15",
-   "72fc33da80d2",
-   "8312de8abea7",
-   "b6dbeefa13fd",
-   "552f67fb007d",
-   "86e0594eb892",
-   "363b4d17cf60",
-   "2a7722722337"
   ],
   "seen": "2026-12-28"
  },
@@ -2425,16 +2429,64 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://thenewsmill.com/2026/05/pm-modi-opens-rs-9400-crore-projects-in-hyderabad-to-boost-manufacturing-and-connectivity/": {
+  "h": [
+   "e5b2f819d04f",
+   "fb643f8e0fa9",
+   "7d7c79f3c33d",
+   "35cc2a16ac15",
+   "72fc33da80d2",
+   "8312de8abea7",
+   "b6dbeefa13fd",
+   "552f67fb007d",
+   "86e0594eb892",
+   "363b4d17cf60"
+  ],
+  "seen": "2026-12-28"
+ },
  "https://www.thehansindia.com/telangana/hmdas-mokila-e-auction-fetches-rs-231650-cr-1092354": {
   "h": [
    "64f207cecd03",
-   "1c583ee30e3d",
    "6db276d6fb85",
    "701170fa71af",
    "c505e0b90f2e",
    "e80bb750ca34",
    "39213c6ed8e8",
    "f29ee8579898"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://agrocorp.co.in/blog/land-records-and-documentation/the-complete-tamil-nadu-land-document-glossary-18-terms-every-farm-plot-buyer-must-know-in-2026": {
+  "h": [
+   "5236e806f88b",
+   "62a23f2d5bc3",
+   "0dc4f659e65f",
+   "26c8ace17f6e",
+   "c401b9ad1f6c",
+   "176af4556966",
+   "2e89a866c372",
+   "8a74ff0ed4c2",
+   "78e33b92357e",
+   "aa695b93219d",
+   "4b8a8f518c1f",
+   "53fa80d7b440",
+   "5341edcba4ca",
+   "62de50950ceb",
+   "f2097911c7cc",
+   "54577bf8b9f0",
+   "a2fc3a8fce11",
+   "4e85f3207106",
+   "132827ce966a",
+   "793b0a04c58a"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.amaravathipropertyexperts.com/amaravathi-land-prices.php": {
+  "h": [
+   "4cb59b5759c8",
+   "8889308a897b",
+   "7e251da3467e",
+   "02f8909c7fda"
   ],
   "seen": "2026-12-28"
  },
@@ -2473,56 +2525,6 @@
    "ac33e3e5335b",
    "377321792a2c",
    "c2dc40be641d"
-  ],
-  "seen": "2026-12-28"
- },
- "https://www.amaravathipropertyexperts.com/amaravathi-land-prices.php": {
-  "h": [
-   "4cb59b5759c8",
-   "8889308a897b",
-   "7e251da3467e",
-   "02f8909c7fda"
-  ],
-  "seen": "2026-12-28"
- },
- "https://www.indianaviationnews.net/home/2026/12/mamnoor-airport-to-be-ready-by-august-2028-foundation-stone-likely-early-next-year.html": {
-  "h": [
-   "254e9db6d006",
-   "57d7af80ea06",
-   "cae1c8fe6954",
-   "8cca3a764033",
-   "1a05ab18104d",
-   "9dabc20297b2",
-   "8ca6df08b87d",
-   "a2ac8ce293af",
-   "cf8090ce7ad5",
-   "62bd13f12777",
-   "bcdece11afde"
-  ],
-  "seen": "2026-12-28"
- },
- "https://agrocorp.co.in/blog/land-records-and-documentation/the-complete-tamil-nadu-land-document-glossary-18-terms-every-farm-plot-buyer-must-know-in-2026": {
-  "h": [
-   "5236e806f88b",
-   "62a23f2d5bc3",
-   "0dc4f659e65f",
-   "26c8ace17f6e",
-   "c401b9ad1f6c",
-   "176af4556966",
-   "2e89a866c372",
-   "8a74ff0ed4c2",
-   "78e33b92357e",
-   "aa695b93219d",
-   "4b8a8f518c1f",
-   "53fa80d7b440",
-   "5341edcba4ca",
-   "62de50950ceb",
-   "f2097911c7cc",
-   "54577bf8b9f0",
-   "a2fc3a8fce11",
-   "4e85f3207106",
-   "132827ce966a",
-   "793b0a04c58a"
   ],
   "seen": "2026-12-28"
  },
@@ -2605,6 +2607,125 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://asbl.in/blog/kokapet-locality-guide-2026-luxury-apartments-master-plan-property-outlook/": {
+  "h": [
+   "1deff40786a7",
+   "8ecadb9b058a",
+   "30b65766e3b3",
+   "aba7944ab121",
+   "4db1a8144adb",
+   "97bb7caaac21",
+   "eed0b1bf0ccc",
+   "d7ca9d3e9de4",
+   "5a48b249dada",
+   "8d6bb5606103",
+   "a41da4b989b6",
+   "0423e1940e8a",
+   "ed781c2de743",
+   "904b418d027c",
+   "508d565021fd",
+   "4d7ca6b8f4b9",
+   "fb9c3239b26a",
+   "5fd43ccdcb8e",
+   "15afa25021d3",
+   "219a36578846",
+   "ddb426a4e9e6",
+   "7506285ca143",
+   "1f40da36a086",
+   "f20bb0b10f2a",
+   "0b039fa26e33"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.bajajfinserv.in/about-stamp-duty-in-kerala": {
+  "h": [
+   "25a5f9d43dcc",
+   "40486797e751",
+   "1a9b9a743ad4",
+   "b0e97932fdde",
+   "fb2f32960180",
+   "09ab202f5a2b",
+   "d173c736b296",
+   "56f5c1bfd1c6",
+   "1e4a9c86cec8",
+   "a43b087e643c",
+   "a6a8da0e4461",
+   "ed8b4391f440",
+   "bd1faf24af60",
+   "35136fa333c6",
+   "198321d5eeb0",
+   "093147f70305",
+   "fa1be1612b6b",
+   "9f0205c1bbe2",
+   "14724f678bb4",
+   "48289e05859f",
+   "2996be07e63b",
+   "4c236c595031",
+   "d3527a785c23",
+   "7be0cb0db2ea",
+   "2575a329b4a1",
+   "be5116e4a23b",
+   "b02fdace8ca8",
+   "30216929ea92",
+   "e63068b94a68",
+   "3745510e8001",
+   "3629743fecd8",
+   "f4137013adca",
+   "544b51af5f66",
+   "b97032a5c7e5",
+   "8e57315d77a9",
+   "e9a58dab5a54",
+   "c4b76648e0dd",
+   "e8efd1b8dc19",
+   "dd794a02802d",
+   "5deed075452a",
+   "0f1cc3ec79e9",
+   "75e33fa54af1",
+   "19e0f08a714f",
+   "f185ddc0b038",
+   "07f53d6e157f",
+   "6dcc06019d2b",
+   "d5a46ed8f467",
+   "3a1a9c6c06a7",
+   "61e6f37e8d8d",
+   "5eb5afc970d8",
+   "33656acd62c1",
+   "48de1b99daf8",
+   "dcf66cb4a270",
+   "e193cad8f6d0",
+   "4065553cdb0d",
+   "0712788373d9"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.bhume.in/blog/jamin-kharedi-vikri-maharashtra": {
+  "h": [
+   "cd5a6bece82a",
+   "7a1d12c9c5e7",
+   "057dcee5ef89",
+   "06d8ba072c41",
+   "e3cbe14cb40f",
+   "d244f773a2ce",
+   "88cb14d3b2c7",
+   "c262992c3bed",
+   "8991537c5388",
+   "d731b34745fd",
+   "8f4b6608daad",
+   "d1c84951df72",
+   "c506bc0b5627",
+   "1cc98951b27a",
+   "b2caf9f66f68",
+   "94764f3a2ef8",
+   "c817792bd760",
+   "3a18d8473bac",
+   "8d8771fc0dd0",
+   "ed63a1e72bf7",
+   "19e6a7ad7286",
+   "91a15e8a0814",
+   "55d4ffe65e0b"
+  ],
+  "seen": "2026-12-28"
+ },
  "https://brokernetwork.in/regional-ring-road-hyderabad-guide/": {
   "h": [
    "de6e24248712",
@@ -2661,110 +2782,6 @@
    "4d0a86270dd7",
    "f1ab920abc08",
    "8dc6c060ecb4"
-  ],
-  "seen": "2026-12-28"
- },
- "https://www.bhume.in/blog/jamin-kharedi-vikri-maharashtra": {
-  "h": [
-   "cd5a6bece82a",
-   "7a1d12c9c5e7",
-   "057dcee5ef89",
-   "06d8ba072c41",
-   "e3cbe14cb40f",
-   "d244f773a2ce",
-   "88cb14d3b2c7",
-   "c262992c3bed",
-   "8991537c5388",
-   "d731b34745fd",
-   "8f4b6608daad",
-   "d1c84951df72",
-   "c506bc0b5627",
-   "1cc98951b27a",
-   "b2caf9f66f68",
-   "94764f3a2ef8",
-   "c817792bd760",
-   "3a18d8473bac",
-   "8d8771fc0dd0",
-   "ed63a1e72bf7",
-   "19e6a7ad7286",
-   "91a15e8a0814",
-   "55d4ffe65e0b"
-  ],
-  "seen": "2026-12-28"
- },
- "https://asbl.in/blog/kokapet-locality-guide-2026-luxury-apartments-master-plan-property-outlook/": {
-  "h": [
-   "1deff40786a7",
-   "8ecadb9b058a",
-   "30b65766e3b3",
-   "aba7944ab121",
-   "4db1a8144adb",
-   "97bb7caaac21",
-   "eed0b1bf0ccc",
-   "d7ca9d3e9de4",
-   "5a48b249dada",
-   "8d6bb5606103",
-   "a41da4b989b6",
-   "0423e1940e8a",
-   "ed781c2de743",
-   "904b418d027c",
-   "508d565021fd",
-   "4d7ca6b8f4b9",
-   "fb9c3239b26a",
-   "5fd43ccdcb8e",
-   "15afa25021d3",
-   "219a36578846",
-   "ddb426a4e9e6",
-   "7506285ca143",
-   "1f40da36a086",
-   "f20bb0b10f2a",
-   "0b039fa26e33"
-  ],
-  "seen": "2026-12-28"
- },
- "https://brokernetwork.in/hmda-plots-in-shadnagar-guide/": {
-  "h": [
-   "fb4ac98b0ecf",
-   "585568501850",
-   "2f5bf2fa057a",
-   "ff29f38af6b2",
-   "1ca6e69c051d",
-   "27467a943477",
-   "34e147874ef0",
-   "e692dcb5921e",
-   "059449f0a1d7",
-   "247793130d90",
-   "8ba6b94da217",
-   "8354920c1667",
-   "3d80d5428475",
-   "0b5de5beb976",
-   "65e928336c62",
-   "1b76e5dde7b0",
-   "b15ebf83e6ee",
-   "5a4fcadd6bd2",
-   "5e923ac41739",
-   "e5abf5da7105",
-   "5a3e074b5adf",
-   "b06932d01e25",
-   "016c337469e7",
-   "3347074e63e6",
-   "717eee3ae40d",
-   "0e477d5f568d",
-   "83e12362b8ad",
-   "6f4cdfa3e83d",
-   "e7a8e353f626",
-   "11884351be31",
-   "cacdfa81430e",
-   "641a7cbfa170",
-   "3acb40380250",
-   "e20107cd3428",
-   "035b05fdb78a",
-   "142c8d330b07",
-   "15f476d00e70",
-   "ffa2cb1cdc3f",
-   "82ea005b9cff",
-   "7be1f51b4bf7",
-   "74f34d1e5931"
   ],
   "seen": "2026-12-28"
  },
@@ -2827,12 +2844,49 @@
   ],
   "seen": "2026-12-28"
  },
- "https://brokernetwork.in/kadthal-hyderabad-plot-rates-investment-guide-pros-cons-2026/": {
+ "https://brokernetwork.in/hmda-plots-in-shadnagar-guide/": {
   "h": [
-   "b50b596400ae",
-   "e0a76b2332af",
-   "97bf894f78a5",
-   "8d6fcc5ead59"
+   "fb4ac98b0ecf",
+   "585568501850",
+   "2f5bf2fa057a",
+   "ff29f38af6b2",
+   "1ca6e69c051d",
+   "27467a943477",
+   "34e147874ef0",
+   "e692dcb5921e",
+   "059449f0a1d7",
+   "247793130d90",
+   "8ba6b94da217",
+   "8354920c1667",
+   "3d80d5428475",
+   "0b5de5beb976",
+   "65e928336c62",
+   "1b76e5dde7b0",
+   "b15ebf83e6ee",
+   "5a4fcadd6bd2",
+   "5e923ac41739",
+   "e5abf5da7105",
+   "5a3e074b5adf",
+   "b06932d01e25",
+   "016c337469e7",
+   "3347074e63e6",
+   "717eee3ae40d",
+   "0e477d5f568d",
+   "83e12362b8ad",
+   "6f4cdfa3e83d",
+   "e7a8e353f626",
+   "11884351be31",
+   "cacdfa81430e",
+   "641a7cbfa170",
+   "3acb40380250",
+   "e20107cd3428",
+   "035b05fdb78a",
+   "142c8d330b07",
+   "15f476d00e70",
+   "ffa2cb1cdc3f",
+   "82ea005b9cff",
+   "7be1f51b4bf7",
+   "74f34d1e5931"
   ],
   "seen": "2026-12-28"
  },
@@ -2850,6 +2904,25 @@
    "a33a040b16f5",
    "2ea92fd60a54",
    "dcd2874d3b92"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.constructionworld.in/amp/transport-infrastructure/ports-and-shipping/tamil-nadu-railway-projects-receive-rs.-7.5-bn-push/98983": {
+  "h": [
+   "bd071c9ff66b"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://dataspace.copernicus.eu/": {
+  "h": [],
+  "seen": "2026-12-28"
+ },
+ "https://brokernetwork.in/kadthal-hyderabad-plot-rates-investment-guide-pros-cons-2026/": {
+  "h": [
+   "b50b596400ae",
+   "e0a76b2332af",
+   "97bf894f78a5",
+   "8d6fcc5ead59"
   ],
   "seen": "2026-12-28"
  },
@@ -2871,13 +2944,16 @@
   ],
   "seen": "2026-12-28"
  },
- "https://dataspace.copernicus.eu/": {
-  "h": [],
-  "seen": "2026-12-28"
- },
- "https://www.constructionworld.in/amp/transport-infrastructure/ports-and-shipping/tamil-nadu-railway-projects-receive-rs.-7.5-bn-push/98983": {
+ "https://english.dhanamonline.com/news/kerala-finalises-1316-crore-contract-for-palakkad-smart-city-9001928": {
   "h": [
-   "bd071c9ff66b"
+   "e5b6e2abcb44",
+   "6c70eba7d470",
+   "05ed195d1c2a",
+   "0a77eed5e820",
+   "4c661a814928",
+   "b6519107a400",
+   "673661b17f64",
+   "39774bdc25c6"
   ],
   "seen": "2026-12-28"
  },
@@ -2906,32 +2982,6 @@
    "7cba58a7e4e6",
    "480411535996",
    "b32e26a2dfbc"
-  ],
-  "seen": "2026-12-28"
- },
- "https://english.dhanamonline.com/news/kerala-finalises-1316-crore-contract-for-palakkad-smart-city-9001928": {
-  "h": [
-   "e5b6e2abcb44",
-   "6c70eba7d470",
-   "05ed195d1c2a",
-   "0a77eed5e820",
-   "4c661a814928",
-   "b6519107a400",
-   "673661b17f64",
-   "39774bdc25c6"
-  ],
-  "seen": "2026-12-28"
- },
- "https://www.freepressjournal.in/mumbai/navi-mumbai-news-cidco-earns-nearly-900-crore-from-auction-of-10-plots": {
-  "h": [
-   "f5e5f64c696c",
-   "08909ba43c95",
-   "d68ea220b717",
-   "e98aa3cca3ab",
-   "f97457502f00",
-   "0864f3cbd227",
-   "620daa22d848",
-   "45b0b78edfb7"
   ],
   "seen": "2026-12-28"
  },
@@ -3023,6 +3073,30 @@
    "f8d513242a7e",
    "a92e752f5d9f",
    "017c33d7ff99"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.freepressjournal.in/mumbai/navi-mumbai-news-cidco-earns-nearly-900-crore-from-auction-of-10-plots": {
+  "h": [
+   "f5e5f64c696c",
+   "08909ba43c95",
+   "d68ea220b717",
+   "e98aa3cca3ab",
+   "f97457502f00",
+   "0864f3cbd227",
+   "620daa22d848",
+   "45b0b78edfb7"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://gingerprops.in/properties-in-east-hyderabad/yadagirigutta-properties/": {
+  "h": [
+   "1edd8346bcc5",
+   "c166d5967ccf",
+   "d754e4a42933",
+   "7cf52c2b20b8",
+   "07440ee15e41",
+   "1dba3ae6913d"
   ],
   "seen": "2026-12-28"
  },
@@ -3126,17 +3200,6 @@
    "5a2a2ae8ab01",
    "2bc983963454",
    "c84b782d2e6d"
-  ],
-  "seen": "2026-12-28"
- },
- "https://gingerprops.in/properties-in-east-hyderabad/yadagirigutta-properties/": {
-  "h": [
-   "1edd8346bcc5",
-   "c166d5967ccf",
-   "d754e4a42933",
-   "7cf52c2b20b8",
-   "07440ee15e41",
-   "1dba3ae6913d"
   ],
   "seen": "2026-12-28"
  },
@@ -3252,8 +3315,20 @@
   ],
   "seen": "2026-12-28"
  },
- "https://www.openstreetmap.org/relation/5634923": {
-  "skip": "robots"
+ "https://ommcomnews.com/india-news/industrial-area-mega-textile-park-among-projects-to-be-launched-by-pm-modi-in-telangana/": {
+  "h": [
+   "deeacf4ab04f",
+   "66b9dd764c40",
+   "f5302ccb3fb4",
+   "b9b98bf51df5",
+   "9da373f5ac58",
+   "76d16908cfa7",
+   "5241f8d4eaee",
+   "853db7a27572",
+   "570300324e46",
+   "65020ef02b13"
+  ],
+  "seen": "2026-12-28"
  },
  "https://www.onmanorama.com/news/kerala/2026/01/24/vizhinjam-port-expansion-phas2-inauguration-pinarayi-vijayan.amp.html": {
   "h": [
@@ -3266,6 +3341,24 @@
    "f3b2f1f575c2",
    "025bf1f6803c",
    "55612d554b5c"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.openstreetmap.org/relation/5634923": {
+  "skip": "robots"
+ },
+ "https://ora.in/how-much-does-a-na-plot-cost-in-karjat/": {
+  "h": [
+   "6d002bbe3d08",
+   "e22b66d477e4",
+   "df0b36691667",
+   "6255f34c9e05",
+   "774fa1a56653",
+   "d6d8a9337ac9",
+   "e4053c7529b2",
+   "bfa66935acaf",
+   "cede7a2d49a2",
+   "5231ed653ce9"
   ],
   "seen": "2026-12-28"
  },
@@ -3293,36 +3386,6 @@
   ],
   "seen": "2026-12-28"
  },
- "https://ommcomnews.com/india-news/industrial-area-mega-textile-park-among-projects-to-be-launched-by-pm-modi-in-telangana/": {
-  "h": [
-   "deeacf4ab04f",
-   "66b9dd764c40",
-   "f5302ccb3fb4",
-   "b9b98bf51df5",
-   "9da373f5ac58",
-   "76d16908cfa7",
-   "5241f8d4eaee",
-   "853db7a27572",
-   "570300324e46",
-   "65020ef02b13"
-  ],
-  "seen": "2026-12-28"
- },
- "https://ora.in/how-much-does-a-na-plot-cost-in-karjat/": {
-  "h": [
-   "6d002bbe3d08",
-   "e22b66d477e4",
-   "df0b36691667",
-   "6255f34c9e05",
-   "774fa1a56653",
-   "d6d8a9337ac9",
-   "e4053c7529b2",
-   "bfa66935acaf",
-   "cede7a2d49a2",
-   "5231ed653ce9"
-  ],
-  "seen": "2026-12-28"
- },
  "https://www.onmanorama.com/news/kerala/2026/09/22/kochi-metro-pink-line-rail-arrival.amp.html": {
   "h": [
    "6fcbc0bf6c42",
@@ -3334,6 +3397,25 @@
    "46914484a8bc",
    "dd138c623bb8",
    "80d0511478e1"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://prestigeeoliveoak.com/blog/satellite-town-ring-road-bengaluru/": {
+  "h": [
+   "57b93fa4a719",
+   "9c979f7d696c",
+   "9b5caf7c40ab",
+   "049a6db150fd",
+   "ebad46a94765",
+   "0ccfe550d416",
+   "512de0797bb8",
+   "ef8d2da03702",
+   "ba126095560d",
+   "d6372299e22e",
+   "b1a1ab4a0ede",
+   "e98082faa9f3",
+   "a1bfc057e9af",
+   "c830555f67c6"
   ],
   "seen": "2026-12-28"
  },
@@ -3362,22 +3444,35 @@
   ],
   "seen": "2026-12-28"
  },
- "https://prestigeeoliveoak.com/blog/satellite-town-ring-road-bengaluru/": {
+ "https://www.onmanorama.com/news/kerala/2026/10/05/nh66-ai-monitoring-kannur-kerala.html": {
   "h": [
-   "57b93fa4a719",
-   "9c979f7d696c",
-   "9b5caf7c40ab",
-   "049a6db150fd",
-   "ebad46a94765",
-   "0ccfe550d416",
-   "512de0797bb8",
-   "ef8d2da03702",
-   "ba126095560d",
-   "d6372299e22e",
-   "b1a1ab4a0ede",
-   "e98082faa9f3",
-   "a1bfc057e9af",
-   "c830555f67c6"
+   "58962a9b01af",
+   "730042db83a6",
+   "1283182782e8",
+   "efe6d43a8140",
+   "2f7954895976",
+   "c8981dbbf275",
+   "17b3cd9f2cf6",
+   "89361c769b0d",
+   "fda62509f761",
+   "7713937f930f"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://organiser.org/2026/12/12/431966/international/intl-economy/vadhavan-port-how-the-modi-government-is-building-indias-next-major-global-container-and-transhipment-hub/": {
+  "h": [
+   "ff3c411d5333",
+   "8058a9a7897c",
+   "e2f783d124ce",
+   "bd374eefaba9",
+   "db3314528342",
+   "cc15899c69aa",
+   "bdd62ab1a8c8",
+   "f0af7a08ea9a",
+   "59eb9d93544d",
+   "d7c46b9ec4c7",
+   "3c5234028177",
+   "d40c508d3b52"
   ],
   "seen": "2026-12-28"
  },
@@ -3399,58 +3494,6 @@
    "2a1d373caca3",
    "9cd64de6c9c1",
    "cb9d8056b4ab",
-   "e1c73b9cfd8a"
-  ],
-  "seen": "2026-12-28"
- },
- "https://organiser.org/2026/12/12/431966/international/intl-economy/vadhavan-port-how-the-modi-government-is-building-indias-next-major-global-container-and-transhipment-hub/": {
-  "h": [
-   "ff3c411d5333",
-   "8058a9a7897c",
-   "e2f783d124ce",
-   "bd374eefaba9",
-   "db3314528342",
-   "cc15899c69aa",
-   "bdd62ab1a8c8",
-   "f0af7a08ea9a",
-   "59eb9d93544d",
-   "d7c46b9ec4c7",
-   "3c5234028177",
-   "d40c508d3b52",
-   "b6b9a3b955df"
-  ],
-  "seen": "2026-12-28"
- },
- "https://www.onmanorama.com/news/kerala/2026/10/05/nh66-ai-monitoring-kannur-kerala.html": {
-  "h": [
-   "58962a9b01af",
-   "730042db83a6",
-   "1283182782e8",
-   "efe6d43a8140",
-   "2f7954895976",
-   "c8981dbbf275",
-   "17b3cd9f2cf6",
-   "89361c769b0d",
-   "fda62509f761",
-   "7713937f930f"
-  ],
-  "seen": "2026-12-28"
- },
- "https://www.propnewz.com/blog/plotted-developments-devanahalli-airport-corridor-bangalore-2026": {
-  "h": [
-   "d43b4104ef75",
-   "5270bf24bdda",
-   "8a5a6fb33eb7",
-   "65fda5a9bac0",
-   "a0611c9c6105",
-   "d2e6cc06df68",
-   "5fdabd8f4c54",
-   "72de0e7ec6e7",
-   "a44b68cf424f",
-   "5de931c25fdf",
-   "067f983dbd83",
-   "2bcefaa79f4f",
-   "b07922411a3b",
    "e1c73b9cfd8a"
   ],
   "seen": "2026-12-28"
@@ -3499,7 +3542,40 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://www.realestateindia.com/visakhapatnam-property/vmrda-plots-for-sale-in-bhogapuram-ff2d.htm": {
+  "h": [
+   "9fd997eca875",
+   "7fee95ce7ed7",
+   "6a1ec4e6da53",
+   "c11da8375445",
+   "c04dcbf1f768"
+  ],
+  "seen": "2026-12-28"
+ },
  "https://registry.opendata.aws/terrain-tiles/": {
+  "h": [],
+  "seen": "2026-12-28"
+ },
+ "https://www.propnewz.com/blog/plotted-developments-devanahalli-airport-corridor-bangalore-2026": {
+  "h": [
+   "d43b4104ef75",
+   "5270bf24bdda",
+   "8a5a6fb33eb7",
+   "65fda5a9bac0",
+   "a0611c9c6105",
+   "d2e6cc06df68",
+   "5fdabd8f4c54",
+   "72de0e7ec6e7",
+   "a44b68cf424f",
+   "5de931c25fdf",
+   "067f983dbd83",
+   "2bcefaa79f4f",
+   "b07922411a3b",
+   "e1c73b9cfd8a"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://s2maps.eu/": {
   "h": [],
   "seen": "2026-12-28"
  },
@@ -3527,6 +3603,10 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://registry.opendata.aws/io-lulc/": {
+  "h": [],
+  "seen": "2026-12-28"
+ },
  "https://www.sarkaritel.com/cabinet-approves-hyderabad-vijayawada-nh65-upgrade/": {
   "h": [
    "0d7baa58f65b",
@@ -3538,14 +3618,6 @@
    "9ee3e0bcc76a",
    "49364ea35642"
   ],
-  "seen": "2026-12-28"
- },
- "https://s2maps.eu/": {
-  "h": [],
-  "seen": "2026-12-28"
- },
- "https://registry.opendata.aws/io-lulc/": {
-  "h": [],
   "seen": "2026-12-28"
  },
  "https://www.sattvadabaspete.com/": {
@@ -3564,6 +3636,31 @@
    "41e1336dcd7b",
    "ee326e1246fb",
    "2583148afce8"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://www.southmatters.com/telangana/hmda-kokapet-neopolis-moosapet-land-auction-no-bids-2026/": {
+  "h": [
+   "f9c31be47eeb",
+   "da4de7f17a09",
+   "824a7a5b4079",
+   "2397a6fe7f3f",
+   "912d73a6058d",
+   "45254955a781",
+   "ae3332f97b11",
+   "83e3d31b517e",
+   "4e112ff70981",
+   "4e8404cdcdbd",
+   "bd9e83a46e24",
+   "fa0a566b2925",
+   "20f161e304b5",
+   "beab4a741b2b",
+   "cf4501b52206",
+   "59e7efd30fc5",
+   "751622c3b915",
+   "732b9bc8f82d",
+   "46da31ff5a24",
+   "89d00d80887f"
   ],
   "seen": "2026-12-28"
  },
@@ -3676,45 +3773,6 @@
   ],
   "seen": "2026-12-28"
  },
- "https://www.southmatters.com/telangana/hmda-kokapet-neopolis-moosapet-land-auction-no-bids-2026/": {
-  "h": [
-   "f9c31be47eeb",
-   "da4de7f17a09",
-   "824a7a5b4079",
-   "2397a6fe7f3f",
-   "912d73a6058d",
-   "45254955a781",
-   "ae3332f97b11",
-   "83e3d31b517e",
-   "4e112ff70981",
-   "4e8404cdcdbd",
-   "bd9e83a46e24",
-   "fa0a566b2925",
-   "20f161e304b5",
-   "beab4a741b2b",
-   "cf4501b52206",
-   "59e7efd30fc5",
-   "751622c3b915",
-   "732b9bc8f82d",
-   "46da31ff5a24",
-   "89d00d80887f"
-  ],
-  "seen": "2026-12-28"
- },
- "https://swarajyamag.com/news-brief/hyderabad-regional-ring-road-gadkari-says-99-per-cent-land-notified-for-northern-corridor-southern-dpr-yet-to-be-finalised": {
-  "h": [
-   "2373fc11b8b2",
-   "a5f6b4bcff38",
-   "777d948f8dc9",
-   "80975f1c06d9",
-   "691eb442f6e4",
-   "3d2585a83894",
-   "79ef2e8a8e51",
-   "b39c1c0686af",
-   "7f48d1038d96"
-  ],
-  "seen": "2026-12-28"
- },
  "https://stationseekers.com/blogs/bengaluru-suburban-rail": {
   "h": [
    "2d571f43c771",
@@ -3739,27 +3797,26 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://swarajyamag.com/news-brief/hyderabad-regional-ring-road-gadkari-says-99-per-cent-land-notified-for-northern-corridor-southern-dpr-yet-to-be-finalised": {
+  "h": [
+   "2373fc11b8b2",
+   "a5f6b4bcff38",
+   "777d948f8dc9",
+   "80975f1c06d9",
+   "691eb442f6e4",
+   "3d2585a83894",
+   "79ef2e8a8e51",
+   "b39c1c0686af",
+   "7f48d1038d96"
+  ],
+  "seen": "2026-12-28"
+ },
  "https://telanganatoday.com/22a-land-list-private-owners-caught-in-telanganas-prohibited-land-maze": {
   "h": [
    "fc40368b02dd",
    "bf770d609d40",
    "4634f360c14e",
-   "64ffc525af34",
-   "e179a116fcc1"
-  ],
-  "seen": "2026-12-28"
- },
- "https://swarajyamag.com/news-brief/thiruvananthapuram-outer-ring-road-in-limbo-as-high-court-allows-centre-four-weeks-to-confirm-approval-status": {
-  "h": [
-   "4cc650b80246",
-   "2f9187f0e911",
-   "fff9937d7862",
-   "345580947832",
-   "7efed1947037",
-   "2d850fa07c93",
-   "d5234810d3b1",
-   "9b1dece95c8f",
-   "18c7d61da680"
+   "64ffc525af34"
   ],
   "seen": "2026-12-28"
  },
@@ -3774,35 +3831,17 @@
   ],
   "seen": "2026-12-28"
  },
- "https://telanganatoday.com/hmda-fetches-rs-101-51-crore-revenue-through-mokila-bachupally-e-auction-of-plots": {
+ "https://swarajyamag.com/news-brief/thiruvananthapuram-outer-ring-road-in-limbo-as-high-court-allows-centre-four-weeks-to-confirm-approval-status": {
   "h": [
-   "ba5dbc1cd92a",
-   "1111662f1f8e",
-   "f03594cb765d",
-   "8457f067ccc1",
-   "f6b9a74fb52b",
-   "043535fe33e7",
-   "d2ef6ee04376",
-   "2d95e27a796f",
-   "b70fe2fe7603",
-   "61388b5ea172",
-   "eb20d71958fc",
-   "e179a116fcc1"
-  ],
-  "seen": "2026-12-28"
- },
- "https://swarajyamag.com/amp/story/news-brief/kerala-nhai-floats-rs-8004-crore-tender-for-vizhinjamnavaikulam-outer-ring-road": {
-  "h": [
-   "8abf42e89bc3",
-   "592e9b1ee8c2",
-   "d4fdffbc118b",
-   "9025d9d406ee",
-   "51ad3016a053",
-   "4537ce3e4299",
-   "a8bbf0eca648",
-   "44b5af457375",
-   "6e792ff48955",
-   "c4f329558ab5"
+   "4cc650b80246",
+   "2f9187f0e911",
+   "fff9937d7862",
+   "345580947832",
+   "7efed1947037",
+   "2d850fa07c93",
+   "d5234810d3b1",
+   "9b1dece95c8f",
+   "18c7d61da680"
   ],
   "seen": "2026-12-28"
  },
@@ -3825,44 +3864,19 @@
   "h": [],
   "seen": "2026-12-28"
  },
- "https://upstox.com/news/personal-finance/investing/state-bank-of-india-hikes-fixed-deposit-rates-by-up-to-30-bps-check-revised-sbi-fd-interest-rates-for-general-and-senior-citizens-effective-15-december-2026/article-205028/": {
+ "https://telanganatoday.com/hmda-fetches-rs-101-51-crore-revenue-through-mokila-bachupally-e-auction-of-plots": {
   "h": [
-   "e79094f73d10",
-   "cc8b0562a457",
-   "1778bacc5dfa"
-  ],
-  "seen": "2026-12-28"
- },
- "https://vmr.in/blogs/regional-ring-road-hyderabad": {
-  "h": [
-   "baec0652648f",
-   "1a0e60fcbe36",
-   "c072facb3a13",
-   "2653913a0bed",
-   "f06681418725",
-   "63ddbb5891cd",
-   "6720ca8ed977",
-   "7c6b30a370a2",
-   "6be4ae0de4b9",
-   "1da78156cdfa",
-   "9dfe4ba7ed6c",
-   "9f9ffad52678",
-   "7b45c5869cf5",
-   "48f35fcf53e4",
-   "dead9c120e35",
-   "66f218aca7a0",
-   "96718a2a6704",
-   "003286aaf651",
-   "561919c6a0f9",
-   "09aba885c89a",
-   "9156fcf3de6d",
-   "47bc2b0e3829",
-   "ab7f0e528c36",
-   "f976675472d0",
-   "f70b5de70373",
-   "5bc7883c5a1f",
-   "c53314792c27",
-   "e43e18dbf34f"
+   "ba5dbc1cd92a",
+   "1111662f1f8e",
+   "f03594cb765d",
+   "8457f067ccc1",
+   "f6b9a74fb52b",
+   "043535fe33e7",
+   "d2ef6ee04376",
+   "2d95e27a796f",
+   "b70fe2fe7603",
+   "61388b5ea172",
+   "eb20d71958fc"
   ],
   "seen": "2026-12-28"
  },
@@ -3904,19 +3918,65 @@
   ],
   "seen": "2026-12-28"
  },
+ "https://swarajyamag.com/amp/story/news-brief/kerala-nhai-floats-rs-8004-crore-tender-for-vizhinjamnavaikulam-outer-ring-road": {
+  "h": [
+   "8abf42e89bc3",
+   "592e9b1ee8c2",
+   "d4fdffbc118b",
+   "9025d9d406ee",
+   "51ad3016a053",
+   "4537ce3e4299",
+   "a8bbf0eca648",
+   "44b5af457375",
+   "6e792ff48955",
+   "c4f329558ab5"
+  ],
+  "seen": "2026-12-28"
+ },
+ "https://upstox.com/news/personal-finance/investing/state-bank-of-india-hikes-fixed-deposit-rates-by-up-to-30-bps-check-revised-sbi-fd-interest-rates-for-general-and-senior-citizens-effective-15-december-2026/article-205028/": {
+  "h": [
+   "e79094f73d10",
+   "cc8b0562a457",
+   "1778bacc5dfa"
+  ],
+  "seen": "2026-12-28"
+ },
  "https://www.usgs.gov/landsat-missions/landsat-data-access": {
   "h": [
    "bc58e49beada"
   ],
   "seen": "2026-12-28"
  },
- "https://www.realestateindia.com/visakhapatnam-property/vmrda-plots-for-sale-in-bhogapuram-ff2d.htm": {
+ "https://vmr.in/blogs/regional-ring-road-hyderabad": {
   "h": [
-   "9fd997eca875",
-   "7fee95ce7ed7",
-   "6a1ec4e6da53",
-   "c11da8375445",
-   "c04dcbf1f768"
+   "baec0652648f",
+   "1a0e60fcbe36",
+   "c072facb3a13",
+   "2653913a0bed",
+   "f06681418725",
+   "63ddbb5891cd",
+   "6720ca8ed977",
+   "7c6b30a370a2",
+   "6be4ae0de4b9",
+   "1da78156cdfa",
+   "9dfe4ba7ed6c",
+   "9f9ffad52678",
+   "7b45c5869cf5",
+   "48f35fcf53e4",
+   "dead9c120e35",
+   "66f218aca7a0",
+   "96718a2a6704",
+   "003286aaf651",
+   "561919c6a0f9",
+   "09aba885c89a",
+   "9156fcf3de6d",
+   "47bc2b0e3829",
+   "ab7f0e528c36",
+   "f976675472d0",
+   "f70b5de70373",
+   "5bc7883c5a1f",
+   "c53314792c27",
+   "e43e18dbf34f"
   ],
   "seen": "2026-12-28"
  }

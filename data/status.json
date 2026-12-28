@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "checked": 204,
+ "checked": 205,
  "failed": [
   {
    "url": "https://gis.townplanning.kerala.gov.in/tcp/",
@@ -15,11 +15,11 @@
    "why": "TypeError"
   },
   {
-   "url": "https://eservices.tn.gov.in/",
+   "url": "https://bhubharati.telangana.gov.in/",
    "why": "TypeError"
   },
   {
-   "url": "https://bhubharati.telangana.gov.in/",
+   "url": "https://eservices.tn.gov.in/",
    "why": "TypeError"
   },
   {
@@ -27,19 +27,19 @@
    "why": "TypeError"
   },
   {
-   "url": "https://www.cmdachennai.gov.in/",
-   "why": "TypeError"
-  },
-  {
    "url": "https://nilamagal.py.gov.in/public",
    "why": "TypeError"
   },
   {
-   "url": "https://dtp.maharashtra.gov.in/",
+   "url": "https://www.cmdachennai.gov.in/",
    "why": "TypeError"
   },
   {
    "url": "https://nilamagal.py.gov.in/glr",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://dtp.maharashtra.gov.in/",
    "why": "TypeError"
   },
   {
@@ -55,11 +55,11 @@
    "why": "503"
   },
   {
-   "url": "https://rera.ap.gov.in/",
+   "url": "https://registration.ap.gov.in/",
    "why": "TypeError"
   },
   {
-   "url": "https://registration.ap.gov.in/",
+   "url": "https://rera.ap.gov.in/",
    "why": "TypeError"
   },
   {
@@ -95,17 +95,20 @@
    "why": "TypeError"
   },
   {
-   "url": "https://www.godrejcapital.com/media-blog/knowledge-centre/stamp-duty-property-registration-charges-in-kerala",
-   "why": "404"
-  },
-  {
-   "url": "https://www.greatandhra.com/politics/andhra-news/amaravati-land-prices-rebound-to-2019-levels-138606",
-   "why": "410"
-  },
-  {
    "url": "https://bdabangalore.org/",
    "why": "TypeError"
+  },
+  {
+   "url": "https://upstox.com/news/personal-finance/investing/state-bank-of-india-hikes-fixed-deposit-rates-by-up-to-30-bps-check-revised-sbi-fd-interest-rates-for-general-and-senior-citizens-effective-15-december-2026/article-205028/",
+   "why": "TimeoutError"
   }
  ],
- "changed": []
+ "changed": [
+  {
+   "url": "https://thenewsmill.com/2026/05/pm-modi-opens-rs-9400-crore-projects-in-hyderabad-to-boost-manufacturing-and-connectivity/",
+   "name": "The News Mill, May 2026",
+   "used": "Projects",
+   "lines": 1
+  }
+ ]
 }
