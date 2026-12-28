@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-28",
+ "checked": 204,
+ "failed": [
+  {
+   "url": "https://gis.townplanning.kerala.gov.in/tcp/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://meebhoomi.ap.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://tcpd.py.gov.in/master-plans",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://eservices.tn.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://bhubharati.telangana.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://landrecords.karnataka.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://www.cmdachennai.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://nilamagal.py.gov.in/public",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://dtp.maharashtra.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://nilamagal.py.gov.in/glr",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://igrmaharashtra.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://kaverionline.karnataka.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://rera.kerala.gov.in/",
+   "why": "503"
+  },
+  {
+   "url": "https://rera.ap.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://registration.ap.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://registration.telangana.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://rera.karnataka.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://www.rera.tn.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://biddingpulse.com/auctions/hmda-hyderabad/neopolis-golden-mile-parcels-sep-2026",
+   "why": "429"
+  },
+  {
+   "url": "https://tnreginet.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://tshc.gov.in/",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://biddingpulse.com/auctions/bda-bengaluru",
+   "why": "429"
+  },
+  {
+   "url": "https://vijayawadaplots.com/open-plots-vijayawada.php",
+   "why": "TypeError"
+  },
+  {
+   "url": "https://www.godrejcapital.com/media-blog/knowledge-centre/stamp-duty-property-registration-charges-in-kerala",
+   "why": "404"
+  },
+  {
+   "url": "https://www.greatandhra.com/politics/andhra-news/amaravati-land-prices-rebound-to-2019-levels-138606",
+   "why": "410"
+  },
+  {
+   "url": "https://bdabangalore.org/",
+   "why": "TypeError"
+  }
+ ],
+ "changed": []
+}
